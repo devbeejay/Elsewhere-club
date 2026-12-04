@@ -1,8 +1,10 @@
+import type { PhotoId } from "../data/photos.ts";
 import { findTrip } from "../data/trips.ts";
 import { priceText } from "../domain/booking.ts";
 import { filtersToPath, moodOptions, noFilters } from "../domain/search.ts";
 import { ButtonLink } from "../components/Button.tsx";
 import { FeatureBand } from "../components/FeatureBand.tsx";
+import { Photo } from "../components/Photo.tsx";
 import { Footer, Shell } from "../components/Shell.tsx";
 import { Timeline } from "../components/Timeline.tsx";
 import { Link, usePage } from "../lib/router.tsx";
@@ -10,13 +12,8 @@ import { useIsWide } from "../lib/useMediaQuery.ts";
 import { useStore } from "../state/store.tsx";
 import styles from "./Landing.module.css";
 
-const tiles = [
-  { image: "drums" },
-  { image: "sauna" },
-  { image: "indigo", wide: true },
-  { image: "long-table", elsewhere: true },
-  { image: "naples", wide: true },
-];
+/** The ordinary row. The route line passes under these, then leaves for the big picture. */
+const row: PhotoId[] = ["sauna", "drums", "boats", "naples"];
 
 const steps = [
   {
@@ -61,6 +58,7 @@ export function Landing() {
   usePage("Elsewhere Club");
   const { state } = useStore();
   const isWide = useIsWide();
+  const highlight = findTrip("clay");
   const featured = findTrip("table");
 
   return (
@@ -77,32 +75,39 @@ export function Landing() {
         </Footer>
       }
     >
-      <section className={`${styles.hero} on-dark`}>
-        <div className={`container ${styles.intro}`}>
+      <section className={styles.hero}>
+        <div className={`${styles.pitch} on-dark`}>
           <h1 className="display">There’s more beyond the ordinary.</h1>
-          <div className={styles.pitch}>
-            <p className="lead">
-              Small-group trips built around what you’ll do and who you’ll do it with.
-            </p>
-            <ButtonLink to="/trips">Discover trips</ButtonLink>
-          </div>
+          <p className="lead">
+            Bake bread in Portugal, throw a pot in Greece or swim in a Finnish lake, with a small
+            group and a host who knows the place.
+          </p>
+          <ButtonLink to="/trips">Discover trips</ButtonLink>
         </div>
-        <div
-          role="img"
-          aria-label="Illustrations of people drumming, swimming, dyeing cloth and sharing meals. One picture has slipped out of line with the rest."
-          className={styles.tiles}
-        >
-          {tiles.map((tile) => (
-            <img
-              key={tile.image}
-              src={`/images/${tile.image}.svg`}
-              alt=""
-              width={800}
-              height={600}
-              className={tile.elsewhere ? styles.elsewhere : tile.wide ? styles.wide : undefined}
-            />
+
+        <div aria-hidden="true" className={styles.row}>
+          {row.map((id) => (
+            <Photo key={id} id={id} decorative priority sizes="(min-width: 64rem) 9rem, 25vw" />
           ))}
+          <svg className={styles.leave} viewBox="0 0 100 100" preserveAspectRatio="none">
+            <path
+              pathLength={1}
+              d={isWide ? "M0 100C75 100 25 0 100 0" : "M0 0C60 0 100 40 100 100"}
+            />
+          </svg>
         </div>
+
+        {highlight && (
+          <figure className={styles.elsewhere}>
+            <Photo id={highlight.photo} priority sizes="(min-width: 64rem) 45vw, 100vw" />
+            <figcaption className="small">
+              <Link to={`/trips/${highlight.slug}`}>{highlight.title}</Link>
+              <span className="muted">
+                {highlight.place}. {priceText(highlight.priceFrom)}
+              </span>
+            </figcaption>
+          </figure>
+        )}
       </section>
 
       <section className={`container ${styles.section}`}>
@@ -121,10 +126,7 @@ export function Landing() {
 
       {featured && (
         <div className={styles.section}>
-          <FeatureBand
-            image="/images/bread-board.svg"
-            alt="Illustration of two hands shaping dough between two finished loaves"
-          >
+          <FeatureBand photo="bread">
             <div className={`stack ${styles.feature}`}>
               <p>{featured.place}</p>
               <h2 className="h2">{featured.title}</h2>

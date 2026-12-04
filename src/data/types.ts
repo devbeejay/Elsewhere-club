@@ -1,3 +1,5 @@
+import type { PhotoId } from "./photos.ts";
+
 export type Party = "solo" | "two" | "group";
 export type Mood = "eat" | "make" | "outside" | "slow" | "night";
 export type Pace = "slow" | "balanced" | "full";
@@ -24,7 +26,7 @@ export interface TripDetails {
   facts: { pace: string; group: string; solo: string; room: string };
   story: string[];
   itinerary: { title: string; moments: Moment[] }[];
-  band: { image: string; alt: string };
+  bandPhoto: PhotoId;
   host: { name: string; bio: string[] };
   suited: string[];
   unsuited: string[];
@@ -53,8 +55,7 @@ export interface Trip {
   title: string;
   place: string;
   summary: string;
-  image: string;
-  imageAlt: string;
+  photo: PhotoId;
   moods: Mood[];
   days: number;
   pace: Pace;

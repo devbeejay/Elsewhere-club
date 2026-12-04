@@ -7,6 +7,7 @@ import { Discover } from "./pages/Discover.tsx";
 import { Landing } from "./pages/Landing.tsx";
 import { NotFound } from "./pages/NotFound.tsx";
 import { Pay } from "./pages/Pay.tsx";
+import { PhotoCredits } from "./pages/PhotoCredits.tsx";
 import { Room } from "./pages/Room.tsx";
 import { Trip } from "./pages/Trip.tsx";
 import { asBookable } from "./state/guards.tsx";
@@ -32,6 +33,8 @@ export function App() {
       return <SavedTrips />;
     case "/account/profile":
       return <Profile />;
+    case "/photo-credits":
+      return <PhotoCredits />;
   }
   const slug = /^\/trips\/([\w-]+)$/.exec(path)?.[1];
   const trip = slug ? asBookable(findTripBySlug(slug)?.id) : null;

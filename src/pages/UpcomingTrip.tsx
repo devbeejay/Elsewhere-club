@@ -27,7 +27,7 @@ export function UpcomingTrip({ booking, trip, dates, quote }: Props) {
   return (
     <AccountLayout>
       <div className={styles.bleed}>
-        <Hero contained image={trip.image} alt={trip.imageAlt}>
+        <Hero contained photo={trip.photo}>
           <h1 className="h1">{countdown(details.countdownName, dates.arrivalDate, new Date())}</h1>
           <p className="lead">
             {dates.label}

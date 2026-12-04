@@ -264,7 +264,7 @@ export function Trip({ trip }: { trip: BookableTrip }) {
         )
       }
     >
-      <Hero image={trip.image} alt={trip.imageAlt}>
+      <Hero photo={trip.photo}>
         <Link to={state.browsePath} restoreScroll className={styles.crumb}>
           <Icon name="back" size={20} />
           All trips
@@ -314,7 +314,7 @@ export function Trip({ trip }: { trip: BookableTrip }) {
         )}
       </div>
 
-      <FeatureBand image={details.band.image} alt={details.band.alt}>
+      <FeatureBand photo={details.bandPhoto}>
         <h2 className="h2">Your host, {details.host.name}</h2>
         {details.host.bio.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>

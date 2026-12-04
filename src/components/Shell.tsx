@@ -57,7 +57,9 @@ export function Footer({
     <footer className={`${styles.footer} on-dark`}>
       <div className={`container ${styles.footerRow}`}>
         <p className="h3">{children}</p>
-        <p className="small">{note}</p>
+        <p className="small">
+          {note} <Link to="/photo-credits">Photo credits</Link>
+        </p>
       </div>
     </footer>
   );

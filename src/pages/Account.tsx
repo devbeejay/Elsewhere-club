@@ -5,6 +5,7 @@ import { Button, ButtonLink } from "../components/Button.tsx";
 import { Switch, TextField } from "../components/Form.tsx";
 import { Icon, type IconName } from "../components/Icon.tsx";
 import { ErrorSummary, Notice } from "../components/Notice.tsx";
+import { Photo } from "../components/Photo.tsx";
 import { Shell } from "../components/Shell.tsx";
 import { classes, formatEuro } from "../lib/format.ts";
 import { Link, navigate, useLocation, usePage } from "../lib/router.tsx";
@@ -74,13 +75,7 @@ function NoTrip() {
         <p className="lead">You don’t have a trip booked. Start with what you feel like doing.</p>
         <ButtonLink to="/trips">Discover trips</ButtonLink>
       </section>
-      <img
-        className={styles.wideImage}
-        src="/images/boats.svg"
-        alt="Illustration of two wooden boats drifting side by side"
-        width={800}
-        height={600}
-      />
+      <Photo id="boats" className={styles.wideImage} sizes="(min-width: 64rem) 53rem, 100vw" />
     </AccountLayout>
   );
 }
@@ -112,7 +107,7 @@ export function SavedTrips() {
         <ul className={styles.saved}>
           {saved.map((trip) => (
             <li key={trip.id}>
-              <img src={trip.image} alt="" width={800} height={600} />
+              <Photo id={trip.photo} decorative sizes="(min-width: 48rem) 20rem, 7.5rem" />
               <div>
                 <h2 className="h3">
                   {trip.details ? <Link to={`/trips/${trip.slug}`}>{trip.title}</Link> : trip.title}

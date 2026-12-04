@@ -2,7 +2,7 @@
 
 The Elsewhere Club design as a working web app: landing page, discovery, three trip pages, a
 three-step booking and an account area. All trips, prices and people are sample content, and no
-payment is ever taken.
+payment is ever taken. The photos are openly licensed stand-ins, credited at `/photo-credits`.
 
 ```bash
 npm install
@@ -39,6 +39,8 @@ TypeScript, React and Vite, with CSS Modules. React is the only runtime dependen
 
 - **Colours and spacing:** edit `styles/tokens.css`. Components use purpose tokens such as
   `--action`, never raw colours.
+- **Change a photo:** add `public/photos/<id>-<width>.webp` files and an entry in `data/photos.ts`,
+  with its licence. It appears on `/photo-credits` automatically.
 - **Add a trip page:** fill in `details` for a trip in `data/trips.ts`. Its page, dates, prices and
   booking follow. End dates and refund deadlines are calculated from the start date.
 - **Connect real payments:** replace `services/payments.ts` and keep the function's signature. Use
@@ -56,6 +58,7 @@ and health answers are never stored, so a refresh asks for them again.
 - A server for trips, places, bookings, sign-in and email. Everything here runs in the browser.
 - Privacy notice, terms and legal review
 - Places held during checkout, so nobody loses one at payment
-- Real photography and checked travel and safety information
+- Photography of the actual trips, with permission from the people in it, and checked travel and
+  safety information
 - Fonts served from your own domain, instead of Google Fonts
 - Remove the `X-Robots-Tag` header in `vercel.json`, which keeps the site out of search results

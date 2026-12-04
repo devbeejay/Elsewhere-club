@@ -1,56 +1,238 @@
+/*
+ * Small pictures keep to a straight line. The route leaves that line for one big picture, which
+ * breaks out of the dark block too.
+ */
 .hero {
-  --drop: 3rem;
+  --line: 2px;
+  --tail: 4rem;
 
+  position: relative;
   overflow: hidden;
-  background: linear-gradient(var(--surface-dark), var(--surface-dark)) top / 100%
-    calc(100% - var(--drop)) no-repeat;
-}
-
-.intro {
   padding-top: var(--space-8);
+  background: linear-gradient(var(--surface-dark), var(--surface-dark)) top / 100% calc(100% - 9rem)
+    no-repeat;
 }
 
 .pitch {
-  margin-top: var(--space-4);
+  padding-inline: var(--gutter);
 }
 
-.pitch a {
-  margin-top: var(--space-6);
+.pitch h1 {
+  text-wrap: wrap;
+}
+
+.pitch p {
+  max-width: 34rem;
+  margin-top: var(--space-4);
+  text-wrap: balance;
 }
 
 .pitch a,
 .pitch a:hover {
+  margin-top: var(--space-6);
   color: var(--action-text);
 }
 
-.tiles {
+.row {
+  position: relative;
   display: grid;
-  margin-top: 2.5rem;
-  padding-bottom: var(--drop);
+  width: calc(100% - var(--gutter) - var(--tail));
+  margin: var(--space-8) 0 2.5rem var(--gutter);
+  padding-bottom: var(--space-4);
   gap: var(--space-2);
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-.tiles img {
+.row img {
   width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
 }
 
-/* One picture leaves the row. */
-.tiles .elsewhere {
+/* The straight part of the route, from the edge of the screen. */
+.row::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: var(--line);
+  background: var(--route);
+  content: "";
+}
+
+.leave {
+  position: absolute;
+  top: calc(100% - var(--line) / 2);
+  left: 100%;
+  width: 2rem;
+  height: 2.5rem;
+  overflow: visible;
+}
+
+.leave path {
+  fill: none;
+  stroke: var(--route);
+  stroke-width: var(--line);
+  vector-effect: non-scaling-stroke;
+}
+
+.elsewhere {
   position: relative;
-  top: var(--drop);
+  margin: 0 0 0 2rem;
 }
 
-.tiles .wide {
-  display: none;
+.elsewhere img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
 }
 
-/* With three pictures, the one that leaves the row sits in the middle. */
-.tiles :nth-child(2) {
-  order: 1;
+/* Where the route arrives. */
+.elsewhere::before {
+  position: absolute;
+  z-index: 1;
+  top: -0.5rem;
+  right: calc(var(--tail) - 2rem - 0.5rem);
+  width: 1rem;
+  height: 1rem;
+  border: 3px solid var(--surface-dark);
+  border-radius: 50%;
+  background: var(--route);
+  box-sizing: content-box;
+  content: "";
+  translate: 3px -3px;
+}
+
+.elsewhere figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-3);
+}
+
+.elsewhere a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--text);
+  font-weight: 600;
+}
+
+@media (min-width: 48rem) {
+  .elsewhere img {
+    aspect-ratio: 2 / 1;
+  }
+
+  .row {
+    gap: var(--space-4);
+  }
+}
+
+@media (min-width: 64rem) {
+  .hero {
+    --tail: 3rem;
+    --drop: 4.5rem;
+
+    display: grid;
+    padding-top: var(--space-6);
+    background-size: 100% calc(100% - var(--drop) - 2.75rem);
+    grid-template-columns:
+      minmax(var(--gutter), 1fr) minmax(0, 39rem) var(--tail) minmax(0, 27rem)
+      minmax(var(--gutter), 1fr);
+    grid-template-rows: 1fr auto;
+  }
+
+  .pitch {
+    align-self: center;
+    padding: var(--space-12) 0 var(--space-8);
+    grid-area: 1 / 2;
+  }
+
+  .pitch h1 {
+    font-size: clamp(2.75rem, 4.3vw, 4rem);
+  }
+
+  .pitch p {
+    margin-top: var(--space-6);
+  }
+
+  .pitch a {
+    margin-top: var(--space-8);
+  }
+
+  .row {
+    width: 100%;
+    /* Clear of the light area, which starts below the dark block. */
+    margin: 0 0 calc(var(--drop) + 2.75rem + 3.5rem);
+    padding-bottom: 1.25rem;
+    grid-area: 2 / 2;
+  }
+
+  .leave {
+    top: auto;
+    bottom: calc(var(--line) / 2);
+    width: var(--tail);
+    height: 9rem;
+  }
+
+  .elsewhere {
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+    margin: 0;
+    grid-area: 1 / 4 / 3 / -1;
+  }
+
+  .elsewhere img {
+    flex: 1;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
+  .elsewhere::before {
+    top: auto;
+    right: auto;
+    /* Level with the top of the bend: caption, drop, block padding, then the bend itself. */
+    bottom: calc(2.75rem + var(--drop) + 3.5rem + 9rem);
+    left: 0;
+    translate: -50% 50%;
+  }
+}
+
+/* The route is drawn once, after the page appears. */
+@media (prefers-reduced-motion: no-preference) {
+  .row::after {
+    animation: draw-line 700ms ease-in both;
+    transform-origin: left;
+  }
+
+  .leave path {
+    animation: draw-bend 350ms 700ms ease-out both;
+    stroke-dasharray: 1;
+  }
+
+  .elsewhere::before {
+    animation: arrive 250ms 1s ease-out both;
+  }
+
+  @keyframes draw-line {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes draw-bend {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      scale: 0;
+    }
+  }
 }
 
 .section {
@@ -159,28 +341,6 @@
 }
 
 @media (min-width: 48rem) {
-  .hero {
-    --drop: 4.5rem;
-  }
-
-  .intro {
-    padding-top: 3.5rem;
-  }
-
-  .tiles {
-    margin-top: 3.5rem;
-    gap: var(--space-4);
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-
-  .tiles .wide {
-    display: block;
-  }
-
-  .tiles :nth-child(2) {
-    order: 0;
-  }
-
   .moods,
   .questions {
     margin-top: var(--space-8);
@@ -193,26 +353,6 @@
   .questions summary {
     font-size: 1.25rem;
     line-height: 1.3;
-  }
-}
-
-@media (min-width: 64rem) {
-  .intro {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: var(--space-16);
-  }
-
-  .intro h1 {
-    max-width: 43.75rem;
-  }
-
-  .pitch {
-    flex: none;
-    width: 25rem;
-    margin: 0;
-    padding-bottom: var(--space-2);
   }
 }
 

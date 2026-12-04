@@ -7,6 +7,7 @@ import { useIsWide } from "../lib/useMediaQuery.ts";
 import { BottomBar } from "./BottomBar.tsx";
 import { Button } from "./Button.tsx";
 import { Icon } from "./Icon.tsx";
+import { Photo } from "./Photo.tsx";
 import { Shell } from "./Shell.tsx";
 import styles from "./Checkout.module.css";
 
@@ -42,7 +43,7 @@ function Lines({ quote }: { quote: Quote }) {
 export function TripSummary({ trip, subtitle }: { trip: BookableTrip; subtitle: string }) {
   return (
     <div className={styles.trip}>
-      <img src={trip.image} alt="" width={800} height={600} />
+      <Photo id={trip.photo} decorative sizes="6rem" />
       <div>
         <h2 className="h3">{trip.title}</h2>
         <p className="small muted">{subtitle}</p>

@@ -29,7 +29,7 @@ function Confirmation({ data }: { data: NonNullable<ReturnType<typeof describeBo
     <Shell
       footer={<Footer note="Concept design. This booking is a sample, and no payment was taken." />}
     >
-      <Hero image={trip.image} alt={trip.imageAlt}>
+      <Hero photo={trip.photo}>
         <h1 className="h1">{details.confirmationTitle}</h1>
         <p className="lead">
           You’re booked for {dates.label}, {callName(state.contact)}. We’ve emailed the details to{" "}

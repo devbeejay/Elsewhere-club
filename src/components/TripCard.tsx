@@ -3,6 +3,7 @@ import { priceText } from "../domain/booking.ts";
 import { monthName } from "../domain/dates.ts";
 import { Link } from "../lib/router.tsx";
 import { Icon } from "./Icon.tsx";
+import { Photo } from "./Photo.tsx";
 import styles from "./TripCard.module.css";
 
 interface TripCardProps {
@@ -14,13 +15,10 @@ interface TripCardProps {
 export function TripCard({ trip, saved, onToggleSaved }: TripCardProps) {
   return (
     <li className={styles.card}>
-      <img
+      <Photo
+        id={trip.photo}
         className={styles.image}
-        src={trip.image}
-        alt={trip.imageAlt}
-        width={800}
-        height={600}
-        loading="lazy"
+        sizes="(min-width: 64rem) 24rem, (min-width: 44rem) 45vw, calc(100vw - 2rem)"
       />
       <div className={styles.head}>
         <div>
