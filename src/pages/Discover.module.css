@@ -1,0 +1,144 @@
+.hero {
+  padding-block: var(--space-6) var(--space-8);
+  background: var(--surface-dark);
+}
+
+.hero p {
+  margin-top: var(--space-3);
+}
+
+.moods {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: var(--space-6);
+  gap: var(--space-2);
+}
+
+.moods button {
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: none;
+  box-shadow: inset 0 0 0 1px currentcolor;
+  font-weight: 600;
+}
+
+.moods button:hover {
+  background: rgb(248 245 239 / 14%);
+}
+
+.moods button[aria-pressed="true"] {
+  background: var(--sand-300);
+  box-shadow: none;
+  color: var(--ocean-700);
+}
+
+.layout {
+  padding-block: var(--space-6) var(--space-16);
+}
+
+.open {
+  margin-block: var(--space-3) var(--space-6);
+}
+
+.filters {
+  --stack: var(--space-6);
+}
+
+.filters > button {
+  align-self: flex-start;
+}
+
+.panel {
+  padding-block: var(--space-6);
+  --stack: var(--space-6);
+}
+
+.panelHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 2.75rem;
+  gap: var(--space-2) var(--space-3);
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 var(--space-3) 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--surface-info);
+  gap: var(--space-2);
+}
+
+.chip:hover {
+  background: #dcdfcb;
+}
+
+.none {
+  margin-top: var(--space-4);
+  padding: var(--space-6);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: var(--space-4);
+  gap: var(--space-3);
+}
+
+.trips {
+  display: grid;
+  margin-top: var(--space-4);
+  gap: var(--space-12) var(--space-8);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18.75rem), 1fr));
+}
+
+.prices {
+  margin-top: var(--space-12);
+}
+
+@media (min-width: 48rem) {
+  .hero {
+    padding-block: 2.5rem 3.5rem;
+  }
+
+  .layout {
+    padding-block: var(--space-12) var(--space-24);
+  }
+}
+
+@media (min-width: 64rem) {
+  .layout {
+    display: grid;
+    align-items: start;
+    gap: var(--space-16);
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+
+  .trips {
+    row-gap: 3.5rem;
+  }
+}
+
+/* Every second card sits slightly off the line. */
+@media (min-width: 68.75rem) {
+  .trips {
+    padding-bottom: var(--space-16);
+  }
+
+  .trips > :nth-child(even) {
+    top: var(--space-16);
+  }
+}

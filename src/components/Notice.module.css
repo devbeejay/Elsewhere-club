@@ -1,0 +1,67 @@
+.notice {
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+}
+
+.notice:focus {
+  outline: none;
+}
+
+.title {
+  display: flex;
+  gap: var(--space-2);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.title svg {
+  margin-top: 0.1875rem;
+}
+
+.info {
+  background: var(--surface-info);
+}
+
+.success {
+  background: var(--success-surface);
+}
+
+.success .title {
+  color: var(--success);
+}
+
+.warning {
+  background: var(--warning-surface);
+}
+
+.warning .title {
+  color: var(--warning);
+}
+
+.error {
+  background: var(--error-surface);
+}
+
+.error .title {
+  color: var(--error);
+}
+
+.list button {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--error);
+  text-align: start;
+  text-decoration: underline;
+}
+
+.list button:hover {
+  text-decoration-thickness: 2px;
+}
+
+@media (min-width: 48rem) {
+  .notice {
+    padding: var(--space-6);
+  }
+}

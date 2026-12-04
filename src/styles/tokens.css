@@ -1,0 +1,82 @@
+/* The gap inside `.stack`. Not inherited, so nested stacks keep their own spacing. */
+@property --stack {
+  syntax: "*";
+  inherits: false;
+}
+
+/* Raw values come first. Components use the purpose tokens below them. */
+:root {
+  --ocean-900: #0e2736;
+  --ocean-700: #173b50;
+  --slate-600: #4a5f6b;
+  --slate-400: #7a8488;
+  --orange-700: #a3451a;
+  --orange-600: #df7641;
+  --orange-500: #e98758;
+  --orange-100: #fbe7dc;
+  --sand-400: #d6c09b;
+  --sand-300: #e9d8bc;
+  --olive-700: #555a3c;
+  --olive-100: #e9ebdd;
+  --soft-50: #f8f5ef;
+  --white: #ffffff;
+
+  --text: var(--ocean-700);
+  --text-muted: var(--slate-600);
+  --text-on-dark: var(--soft-50);
+  --text-on-dark-muted: var(--sand-300);
+  --text-link: var(--orange-700);
+  --surface-page: var(--soft-50);
+  --surface-raised: var(--white);
+  --surface-dark: var(--ocean-700);
+  --surface-footer: var(--ocean-900);
+  --surface-feature: var(--sand-300);
+  --surface-info: var(--olive-100);
+  --border-control: var(--slate-400);
+  --border-subtle: var(--sand-300);
+  --border-strong: var(--sand-400);
+  --action: var(--orange-500);
+  --action-hover: var(--orange-600);
+  --action-text: var(--ocean-900);
+  --selected: var(--orange-100);
+  --route: var(--orange-500);
+  --focus: var(--ocean-700);
+
+  --success: #2f6b4a;
+  --success-surface: #e3f0e8;
+  --warning: #805300;
+  --warning-surface: #fbf0d6;
+  --error: #b3261e;
+  --error-surface: #fbe9e7;
+  --disabled-surface: #e4e1da;
+  --disabled-text: #6b7478;
+
+  --font-display: "Bricolage Grotesque", "Figtree", "Noto Sans", system-ui, sans-serif;
+  --font-text: "Figtree", "Noto Sans", system-ui, sans-serif;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
+  --radius-full: 999px;
+  --shadow-bar: 0 -8px 24px rgb(14 39 54 / 14%);
+
+  --gutter: 1rem;
+  --content: 69rem;
+  --section: var(--space-16);
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --gutter: clamp(2rem, 4vw, 3rem);
+    --section: var(--space-24);
+  }
+}

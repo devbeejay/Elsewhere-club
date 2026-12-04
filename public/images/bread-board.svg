@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#173B50"/>
+  <path d="M0 125H800M0 250H800M0 375H800" stroke="#24506A" stroke-width="3"/>
+  <path d="M133 0V125M400 0V125M667 0V125M267 125V250M533 125V250M133 250V375M400 250V375M667 250V375M267 375V500M533 375V500" stroke="#24506A" stroke-width="3"/>
+  <rect x="110" y="70" width="580" height="350" rx="22" fill="#0E2736"/>
+  <rect x="110" y="58" width="580" height="350" rx="22" fill="#D3A873"/>
+  <path d="M130 130H670M130 210H670M130 290H670M130 360H670" stroke="#C1935C" stroke-width="3"/>
+  <ellipse cx="405" cy="250" rx="180" ry="112" fill="#F4EBDC" opacity=".75"/>
+  <g fill="#F8F5EF"><circle cx="196" cy="330" r="6"/><circle cx="222" cy="352" r="4"/><circle cx="604" cy="320" r="6"/><circle cx="626" cy="344" r="4"/><circle cx="580" cy="352" r="3"/></g>
+  <!-- baked loaves -->
+  <circle cx="212" cy="150" r="62" fill="#9C552A"/><circle cx="212" cy="145" r="58" fill="#C98247"/>
+  <path d="M182 122l60 46M182 168l60-46" stroke="#F4EBDC" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="588" cy="150" r="62" fill="#9C552A"/><circle cx="588" cy="145" r="58" fill="#B8703D"/>
+  <path d="M556 130h64M556 150h64M562 170h52" stroke="#F4EBDC" stroke-width="7" stroke-linecap="round"/>
+  <!-- dough -->
+  <ellipse cx="400" cy="226" rx="112" ry="78" fill="#DCC49C"/><ellipse cx="400" cy="218" rx="110" ry="74" fill="#F3E3C6"/>
+  <path d="M340 196q58-34 118 0" fill="none" stroke="#DCC49C" stroke-width="6" stroke-linecap="round"/>
+  <!-- arms -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M236 520L318 330" stroke="#7A4A2E" stroke-width="46"/><path d="M564 520L482 330" stroke="#7A4A2E" stroke-width="46"/>
+    <path d="M222 552L268 446" stroke="#E98758" stroke-width="70"/><path d="M578 552L532 446" stroke="#E98758" stroke-width="70"/>
+    <g stroke="#7A4A2E" stroke-width="17">
+      <path d="M322 306L324 246M336 304L346 238M350 306L368 244M358 318L386 270"/>
+      <path d="M478 306L476 246M464 304L454 238M450 306L432 244M442 318L414 270"/>
+    </g>
+  </g>
+  <ellipse cx="334" cy="312" rx="32" ry="29" fill="#7A4A2E"/><ellipse cx="466" cy="312" rx="32" ry="29" fill="#7A4A2E"/>
+</svg>

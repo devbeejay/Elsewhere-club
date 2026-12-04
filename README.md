@@ -1,0 +1,61 @@
+# Elsewhere Club
+
+The Elsewhere Club design as a working web app: landing page, discovery, three trip pages, a
+three-step booking and an account area. All trips, prices and people are sample content, and no
+payment is ever taken.
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm test         # booking, date, filter and form logic
+npm run build    # type check, then build to dist/
+```
+
+TypeScript, React and Vite, with CSS Modules. React is the only runtime dependency.
+
+## Structure
+
+| Folder        | What it holds                                                           | Depends on       |
+| ------------- | ----------------------------------------------------------------------- | ---------------- |
+| `data/`       | Trip types and sample content                                           | Nothing          |
+| `domain/`     | Prices, dates, refunds, filters and form rules. Plain functions, tested | `data`           |
+| `services/`   | The payment stand-in                                                    | Nothing          |
+| `state/`      | Saved progress, and the rules for which booking step someone can open   | `domain`         |
+| `lib/`        | Router, number formats, media queries                                   | Nothing          |
+| `components/` | Reusable interface parts                                                | `lib`, `domain`  |
+| `pages/`      | One file per screen                                                     | Everything above |
+| `styles/`     | Design tokens, then base and type styles                                | Nothing          |
+
+### Main components
+
+- `Shell`: skip link, header, main area and footer
+- `Hero`, `FeatureBand`: the two image layouts
+- `Timeline`: the route line. It bends where an item has `detour: true`
+- `Checkout`: the frame for all booking steps, with a side panel or a bottom bar
+- `Form`: `TextField`, `TextArea`, `SelectField`, `ChoiceGroup`, `Choice`, `Switch`, `Stepper`
+- `Button`, `ButtonLink`, `Notice`, `ErrorSummary`, `BottomBar`, `TripCard`, `Icon`
+
+## Common changes
+
+- **Colours and spacing:** edit `styles/tokens.css`. Components use purpose tokens such as
+  `--action`, never raw colours.
+- **Add a trip page:** fill in `details` for a trip in `data/trips.ts`. Its page, dates, prices and
+  booking follow. End dates and refund deadlines are calculated from the start date.
+- **Connect real payments:** replace `services/payments.ts` and keep the function's signature. Use
+  the provider's hosted card fields, and send `key` as the idempotency key.
+- **Test payment problems:** open any page with `?payment=declined` or `?payment=sold-out`. It
+  affects the next payment only.
+
+## Privacy
+
+Progress is kept in `sessionStorage` until the tab closes or someone signs out. Gender, room-sharing
+and health answers are never stored, so a refresh asks for them again.
+
+## Before launch
+
+- A server for trips, places, bookings, sign-in and email. Everything here runs in the browser.
+- Privacy notice, terms and legal review
+- Places held during checkout, so nobody loses one at payment
+- Real photography and checked travel and safety information
+- Fonts served from your own domain, instead of Google Fonts
+- Remove the `X-Robots-Tag` header in `vercel.json`, which keeps the site out of search results

@@ -1,0 +1,179 @@
+import { findTrip } from "../data/trips.ts";
+import { priceText } from "../domain/booking.ts";
+import { filtersToPath, moodOptions, noFilters } from "../domain/search.ts";
+import { ButtonLink } from "../components/Button.tsx";
+import { FeatureBand } from "../components/FeatureBand.tsx";
+import { Footer, Shell } from "../components/Shell.tsx";
+import { Timeline } from "../components/Timeline.tsx";
+import { Link, usePage } from "../lib/router.tsx";
+import { useIsWide } from "../lib/useMediaQuery.ts";
+import { useStore } from "../state/store.tsx";
+import styles from "./Landing.module.css";
+
+const tiles = [
+  { image: "drums" },
+  { image: "sauna" },
+  { image: "indigo", wide: true },
+  { image: "long-table", elsewhere: true },
+  { image: "naples", wide: true },
+];
+
+const steps = [
+  {
+    title: "Start with a feeling",
+    text: "Choose the kind of days you want. Every trip tells you what it’s really like, and who it won’t suit.",
+  },
+  {
+    title: "Book your seat",
+    text: "Come alone, as a pair or with friends. Everyone can pay their own share.",
+  },
+  {
+    title: "Go somewhere else",
+    text: "Meet your host, find your group and leave the usual route.",
+    detour: true,
+  },
+];
+
+const questions = [
+  {
+    question: "Can I come on my own?",
+    answer:
+      "Yes. Most of our trips welcome solo travellers, and each trip page tells you if it suits you. You can share a room with someone you’re comfortable with, or pay for your own.",
+  },
+  {
+    question: "Who else will be there?",
+    answer:
+      "A small group, never more than ten, and a host who stays with you throughout. You can say hello before you go, but only if you choose to.",
+  },
+  {
+    question: "What if my plans change?",
+    answer:
+      "You’ll get a full refund up to 30 days before the trip, and half back up to 14 days before. After that, we can’t refund you.",
+  },
+  {
+    question: "What if the trip doesn’t run?",
+    answer:
+      "Every trip needs a minimum number of people. If we don’t reach it 30 days before, we’ll refund you in full. Wait for our confirmation before you book flights.",
+  },
+];
+
+export function Landing() {
+  usePage("Elsewhere Club");
+  const { state } = useStore();
+  const isWide = useIsWide();
+  const featured = findTrip("table");
+
+  return (
+    <Shell
+      nav={
+        <>
+          <Link to="/trips">All trips</Link>
+          {state.booking && <Link to="/account">Your trip</Link>}
+        </>
+      }
+      footer={
+        <Footer note="Concept design. All trips, dates, prices and terms are sample content.">
+          <Link to="/trips">Find your elsewhere</Link>
+        </Footer>
+      }
+    >
+      <section className={`${styles.hero} on-dark`}>
+        <div className={`container ${styles.intro}`}>
+          <h1 className="display">There’s more beyond the ordinary.</h1>
+          <div className={styles.pitch}>
+            <p className="lead">
+              Small-group trips built around what you’ll do and who you’ll do it with.
+            </p>
+            <ButtonLink to="/trips">Discover trips</ButtonLink>
+          </div>
+        </div>
+        <div
+          role="img"
+          aria-label="Illustrations of people drumming, swimming, dyeing cloth and sharing meals. One picture has slipped out of line with the rest."
+          className={styles.tiles}
+        >
+          {tiles.map((tile) => (
+            <img
+              key={tile.image}
+              src={`/images/${tile.image}.svg`}
+              alt=""
+              width={800}
+              height={600}
+              className={tile.elsewhere ? styles.elsewhere : tile.wide ? styles.wide : undefined}
+            />
+          ))}
+        </div>
+      </section>
+
+      <section className={`container ${styles.section}`}>
+        <h2 className="h2">What do you feel like doing?</h2>
+        <ul className={styles.moods}>
+          {moodOptions.map((mood) => (
+            <li key={mood.id}>
+              <Link to={filtersToPath({ ...noFilters, mood: mood.id })}>
+                <span className={`h2 ${styles.mood}`}>{mood.label}</span>
+                <span className={styles.example}>{mood.example}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {featured && (
+        <div className={styles.section}>
+          <FeatureBand
+            image="/images/bread-board.svg"
+            alt="Illustration of two hands shaping dough between two finished loaves"
+          >
+            <div className={`stack ${styles.feature}`}>
+              <p>{featured.place}</p>
+              <h2 className="h2">{featured.title}</h2>
+              <p>
+                Five days in a farmhouse kitchen. You bake with the village baker, eat with the
+                neighbours, and on the last night your group cooks for them.
+              </p>
+              <p className="strong">{priceText(featured.priceFrom)}, flights not included</p>
+              <Link to={`/trips/${featured.slug}`}>See the trip</Link>
+            </div>
+          </FeatureBand>
+        </div>
+      )}
+
+      <section className={`container ${styles.section}`}>
+        <h2 className="h2">How it works</h2>
+        {isWide ? (
+          <ol className={styles.route}>
+            {steps.map((step, index) => (
+              <li key={step.title}>
+                {index < 2 && (
+                  <svg aria-hidden="true" viewBox="0 0 100 80" preserveAspectRatio="none">
+                    <path d={index === 0 ? "M0 8H100" : "M0 8H50C78 8 72 72 100 72"} />
+                  </svg>
+                )}
+                <span aria-hidden="true" className={styles.stop} />
+                <h3 className="h3">{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <div className={styles.how}>
+            <Timeline items={steps} titleClass="title" />
+          </div>
+        )}
+      </section>
+
+      <section className={`container ${styles.section} ${styles.last}`}>
+        <h2 className="h2">Before you ask</h2>
+        <div className={styles.questions}>
+          {questions.map((item) => (
+            <details key={item.question}>
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </Shell>
+  );
+}

@@ -1,0 +1,69 @@
+.card {
+  position: relative;
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.title a,
+.title span {
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* The whole card is the link's target, with one link for assistive technology. */
+.title a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.title a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--route);
+  text-underline-offset: 0.25rem;
+}
+
+.title a:focus-visible {
+  outline: none;
+}
+
+.card:has(.title a:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.save {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -0.5rem -0.625rem 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  place-items: center;
+}
+
+.save:hover {
+  background: var(--selected);
+}
+
+.body {
+  margin-top: var(--space-2);
+  --stack: var(--space-2);
+}

@@ -1,0 +1,149 @@
+.page {
+  padding-block: var(--space-2) var(--space-12);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  font-weight: 600;
+}
+
+.columns {
+  margin-top: var(--space-4);
+}
+
+.main {
+  --stack: 2.5rem;
+}
+
+.intro {
+  margin-top: var(--space-2);
+  max-width: 35rem;
+}
+
+.steps {
+  display: grid;
+  max-width: 32.5rem;
+  margin-bottom: var(--space-8);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.step {
+  position: relative;
+  padding-top: 1.25rem;
+  color: var(--text-muted);
+}
+
+.step[aria-current] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.step::before {
+  position: absolute;
+  top: 0.3125rem;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--border-control);
+  content: "";
+}
+
+.reached::before {
+  background: var(--route);
+}
+
+.step:last-child::before {
+  content: none;
+}
+
+.step::after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid var(--border-control);
+  border-radius: 50%;
+  background: var(--surface-page);
+  content: "";
+}
+
+.reached::after {
+  border-color: var(--text);
+  background: var(--text);
+}
+
+.panel {
+  padding: var(--space-6);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+}
+
+.trip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.trip img {
+  flex: none;
+  width: 5rem;
+  height: 3.75rem;
+  object-fit: cover;
+}
+
+.lines {
+  margin-top: var(--space-6);
+  --stack: var(--space-2);
+}
+
+.total {
+  margin-block: var(--space-4) var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.note {
+  margin-top: var(--space-4);
+}
+
+.barDetails {
+  padding-block: var(--space-2) var(--space-4);
+  --stack: var(--space-2);
+}
+
+@media (min-width: 48rem) {
+  .page {
+    padding-block: var(--space-6) var(--space-24);
+  }
+
+  .main {
+    --stack: var(--space-12);
+  }
+
+  .steps {
+    margin-bottom: 2.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .columns {
+    display: grid;
+    align-items: start;
+    gap: var(--space-24);
+    grid-template-columns: minmax(0, 612fr) minmax(0, 396fr);
+  }
+
+  .panel {
+    position: sticky;
+    top: var(--space-6);
+  }
+
+  .trip img {
+    width: 6rem;
+    height: 4.5rem;
+  }
+}

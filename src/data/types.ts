@@ -1,0 +1,70 @@
+export type Party = "solo" | "two" | "group";
+export type Mood = "eat" | "make" | "outside" | "slow" | "night";
+export type Pace = "slow" | "balanced" | "full";
+
+export interface Moment {
+  time: string;
+  title: string;
+  text: string;
+  /** The day leaves the usual route here, so the timeline bends. */
+  detour?: boolean;
+}
+
+export interface Departure {
+  id: string;
+  /** First day, as YYYY-MM-DD. */
+  start: string;
+  /** Zero means sold out, which offers the waitlist. */
+  placesLeft: number;
+}
+
+export interface TripDetails {
+  length: string;
+  intro: string;
+  facts: { pace: string; group: string; solo: string; room: string };
+  story: string[];
+  itinerary: { title: string; moments: Moment[] }[];
+  band: { image: string; alt: string };
+  host: { name: string; bio: string[] };
+  suited: string[];
+  unsuited: string[];
+  schedule: string;
+  included: string[];
+  excluded: string[];
+  minimumPeople: number;
+  places: number;
+  nights: number;
+  /** Per person, in whole euros. */
+  roomPrice: { shared: number; private: number };
+  extraNight: { label: string; text: string; price: number };
+  departures: Departure[];
+  meeting: { point: string; by: string; travel: string; summary: string };
+  visa: { label: string; url: string };
+  needsHint: string;
+  confirmationTitle: string;
+  countdownName: string;
+  arrivalNote: string;
+  fellowTravellers: { id: string; name: string; text: string }[];
+}
+
+export interface Trip {
+  id: string;
+  slug: string;
+  title: string;
+  place: string;
+  summary: string;
+  image: string;
+  imageAlt: string;
+  moods: Mood[];
+  days: number;
+  pace: Pace;
+  groupSize: string;
+  priceFrom: number;
+  /** Months it runs in, 1 to 12. */
+  months: number[];
+  suits: Party[];
+  /** `null` until the trip has a full page. */
+  details: TripDetails | null;
+}
+
+export type BookableTrip = Trip & { details: TripDetails };
