@@ -1,5 +1,8 @@
 # Elsewhere Club
 
+[Live site](https://elsewhere-club-ten.vercel.app) ·
+[Case study](https://elsewhere-club-ten.vercel.app/case-study)
+
 The Elsewhere Club design as a working web app: landing page, discovery, three trip pages, a
 three-step booking and an account area. All trips, prices and people are sample content, and no
 payment is ever taken. The photos are openly licensed stand-ins, credited at `/photo-credits`.
@@ -34,6 +37,9 @@ TypeScript, React and Vite, with CSS Modules. React is the only runtime dependen
 - `Checkout`: the frame for all booking steps, with a side panel or a bottom bar
 - `Form`: `TextField`, `TextArea`, `SelectField`, `ChoiceGroup`, `Choice`, `Switch`, `Stepper`
 - `Button`, `ButtonLink`, `Notice`, `ErrorSummary`, `BottomBar`, `TripCard`, `Icon`
+
+The case study is a plain page in `public/case-study/`. The app doesn’t link to it, so usability
+test participants don’t come across it.
 
 ## Common changes
 

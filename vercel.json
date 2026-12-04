@@ -3,6 +3,10 @@
   "framework": "vite",
   "rewrites": [
     {
+      "source": "/case-study",
+      "destination": "/case-study/index.html"
+    },
+    {
       "source": "/((?!assets/|images/|photos/).*)",
       "destination": "/index.html"
     }
