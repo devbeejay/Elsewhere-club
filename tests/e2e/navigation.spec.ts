@@ -7,6 +7,7 @@ import {
   freezeToday,
   heading,
   startBooking,
+  tripCount,
 } from "./helpers.ts";
 
 /** Addresses, Back, refresh and focus. Every route is a real address people can land on. */
@@ -61,7 +62,7 @@ test("filters live in the address: refresh keeps them, Back leaves the list", as
     "aria-pressed",
     "true",
   );
-  await expect(page.getByRole("heading", { name: "3 trips" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: tripCount("?mood=make") })).toBeVisible();
 
   await page.goBack();
   await expect(page).toHaveURL("/");
@@ -136,5 +137,5 @@ test("each feeling on the landing page opens its trips", async ({ page }) => {
   const moods = page.getByRole("region", { name: "What do you feel like doing?" });
   await moods.getByRole("link", { name: /Get outside/ }).click();
   await expect(page).toHaveURL("/trips?mood=outside");
-  await expect(page.getByRole("heading", { name: "3 trips" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: tripCount("?mood=outside") })).toBeVisible();
 });

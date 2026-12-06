@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-import { freezeToday } from "./helpers.ts";
+import { freezeToday, tripCount } from "./helpers.ts";
+import { trips } from "../../src/data/trips.ts";
 
 /** Finding a trip: moods, filters, search and saving. */
 
@@ -13,8 +14,8 @@ const cards = (page: import("@playwright/test").Page) =>
 
 test("shows every trip with its price, and marks which have dates", async ({ page }) => {
   await page.goto("/trips");
-  await expect(count(page)).toHaveText("8 trips");
-  await expect(cards(page)).toHaveCount(8);
+  await expect(count(page)).toHaveText(tripCount());
+  await expect(cards(page)).toHaveCount(trips.length);
   const table = cards(page).filter({ hasText: "The long table" });
   await expect(table).toContainText("From €890");
   await expect(table.getByRole("link", { name: "The long table" })).toBeVisible();
@@ -60,10 +61,10 @@ test("a place without trips says so, and one click shows trips anywhere", async 
   ).toHaveValue("Ikeja");
   await expect(count(page)).toHaveText("No trips match");
   await expect(page.getByText("We don’t have trips in Ikeja yet.")).toBeVisible();
-  await expect(page.getByText(/find us in Finland, Greece, .* and Slovenia\./)).toBeVisible();
+  await expect(page.getByText(/find us in \d+ countries, and more are on the way\./)).toBeVisible();
   await page.getByRole("button", { name: "Show trips anywhere" }).click();
   await expect(page).toHaveURL("/trips");
-  await expect(count(page)).toHaveText("8 trips");
+  await expect(count(page)).toHaveText(tripCount());
 });
 
 test("a region or city that isn’t in the country’s list is dropped", async ({ page }) => {
@@ -76,9 +77,11 @@ test("no results suggests the filter to remove, and removing it brings trips bac
 }) => {
   await page.goto("/trips?mood=make&price=600");
   await expect(count(page)).toHaveText("No trips match");
-  await expect(page.getByText("Removing Up to €600 would show 3 trips.")).toBeVisible();
+  await expect(
+    page.getByText(`Removing Up to €600 would show ${tripCount("?mood=make")}.`),
+  ).toBeVisible();
   await page.getByRole("button", { name: "Remove Up to €600" }).click();
-  await expect(count(page)).toHaveText("3 trips");
+  await expect(count(page)).toHaveText(tripCount("?mood=make"));
 });
 
 test("a filter chip removes just that filter", async ({ page }) => {
@@ -90,7 +93,7 @@ test("a filter chip removes just that filter", async ({ page }) => {
 
 test("made-up filter values in the address are ignored", async ({ page }) => {
   await page.goto("/trips?mood=nope&price=1&who=%3Cscript%3E");
-  await expect(count(page)).toHaveText("8 trips");
+  await expect(count(page)).toHaveText(tripCount());
   await expect(page.getByRole("button", { name: /^Remove filter/ })).toHaveCount(0);
 });
 

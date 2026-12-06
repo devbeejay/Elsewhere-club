@@ -1,3 +1,4 @@
+import { cardTrips } from "./cardTrips.ts";
 import type { Trip } from "./types.ts";
 
 /**
@@ -6,7 +7,8 @@ import type { Trip } from "./types.ts";
  *
  * Dates other than the start are worked out in `domain/dates.ts`, so they can't disagree.
  */
-export const trips: Trip[] = [
+/** Trips with full pages, plus the first few card-only trips. Tests of the filter logic use these. */
+export const featuredTrips: Trip[] = [
   {
     id: "table",
     slug: "the-long-table",
@@ -759,6 +761,9 @@ export const trips: Trip[] = [
     details: null,
   },
 ];
+
+/** Trips with full pages come first, then the card-only trips from `cardTrips.ts`. */
+export const trips: Trip[] = [...featuredTrips, ...cardTrips];
 
 export const findTrip = (id: string | null | undefined) => trips.find((trip) => trip.id === id);
 export const findTripBySlug = (slug: string) => trips.find((trip) => trip.slug === slug);

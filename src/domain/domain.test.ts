@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { findTrip, trips } from "../data/trips.ts";
+import { featuredTrips, findTrip, trips } from "../data/trips.ts";
 import type { BookableTrip } from "../data/types.ts";
 import { findDeparture, getQuote, startDraft, withDeparture, withParty } from "./booking.ts";
 import { countdown, departureDates, refundAmount } from "./dates.ts";
@@ -92,7 +92,9 @@ test("a new trip starts fresh and ignores a party it doesn't suit", () => {
   assert.equal(next.room, null);
 });
 
+// Logic tests use the featured trips, so adding countries to cardTrips.ts doesn't change them.
 test("filters combine, ignore accents and suggest what to remove", () => {
+  const trips = featuredTrips;
   assert.equal(filterTrips(trips, { ...noFilters, mood: "make" }).length, 3);
   const none = { ...noFilters, mood: "make" as const, price: "600" };
   assert.equal(filterTrips(trips, none).length, 0);
@@ -100,6 +102,7 @@ test("filters combine, ignore accents and suggest what to remove", () => {
 });
 
 test("places narrow from country to region to city", () => {
+  const trips = featuredTrips;
   const portugal = { ...noFilters, country: "PT" };
   assert.equal(filterTrips(trips, portugal).length, 1);
   assert.equal(filterTrips(trips, { ...portugal, region: "Évora" }).length, 1);
@@ -128,6 +131,7 @@ test("a place clears the places inside it, and only the narrowest gets a chip", 
 
 test("a place with no trips says so, and suggests stepping out of it", () => {
   const paris = { ...noFilters, country: "FR", region: "Paris" };
+  assert.ok(!noTripsInPlace(trips, { ...noFilters, country: "NG", region: "Lagos" }));
   assert.ok(noTripsInPlace(trips, paris));
   assert.ok(!noTripsInPlace(trips, { ...noFilters, country: "PT", mood: "night" }));
   assert.deepEqual(mostLimiting(trips, paris), { key: "country", count: trips.length });
@@ -151,6 +155,22 @@ test("every trip's place is in the place lists, so the dropdowns can find it", (
         regions.some((r) => location.regions.includes(r.name) && r.cities.includes(city)),
         `${id} ${city}`,
       );
+  }
+});
+
+test("every trip has a unique id and slug, and runs in real months", () => {
+  assert.equal(new Set(trips.map((trip) => trip.id)).size, trips.length);
+  assert.equal(new Set(trips.map((trip) => trip.slug)).size, trips.length);
+  for (const trip of trips) {
+    assert.ok(
+      trip.months.every((month) => month >= 1 && month <= 12),
+      trip.id,
+    );
+    assert.ok(trip.moods.length > 0 && trip.days > 1 && trip.priceFrom > 0, trip.id);
+    assert.ok(
+      !/'/.test(trip.title + trip.summary + trip.place),
+      `${trip.id} uses a straight apostrophe`,
+    );
   }
 });
 
