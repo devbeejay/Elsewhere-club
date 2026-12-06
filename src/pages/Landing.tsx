@@ -2,6 +2,7 @@ import { SUPPORT_EMAIL } from "../data/contact.ts";
 import type { PhotoId } from "../data/photos.ts";
 import { findTrip } from "../data/trips.ts";
 import { priceText } from "../domain/booking.ts";
+import { departureDates } from "../domain/dates.ts";
 import { filtersToPath, moodOptions, noFilters } from "../domain/search.ts";
 import { ButtonLink } from "../components/Button.tsx";
 import { FeatureBand } from "../components/FeatureBand.tsx";
@@ -65,6 +66,11 @@ export function Landing() {
   const isWide = useIsWide();
   const highlight = findTrip("clay");
   const featured = findTrip("table");
+  const nextDeparture = featured?.details?.departures.find((departure) => departure.placesLeft > 0);
+  const nextDates =
+    featured?.details && nextDeparture
+      ? departureDates({ ...featured, details: featured.details }, nextDeparture).label
+      : null;
 
   return (
     <Shell
@@ -133,14 +139,35 @@ export function Landing() {
         <div className={styles.section}>
           <FeatureBand photo="bread">
             <div className={`stack ${styles.feature}`}>
-              <p>{featured.place}</p>
+              <p className={styles.place}>{featured.place}</p>
               <h2 className="h2">{featured.title}</h2>
               <p>
                 Five days in a farmhouse kitchen. You bake with the village baker, eat with the
                 neighbours, and on the last night your group cooks for them.
               </p>
-              <p className="strong">{priceText(featured.priceFrom)}, flights not included</p>
-              <Link to={`/trips/${featured.slug}`}>See the trip</Link>
+              <dl className={styles.facts}>
+                <div>
+                  <dt>Length</dt>
+                  <dd>{featured.days} days</dd>
+                </div>
+                <div>
+                  <dt>Group</dt>
+                  <dd>{featured.groupSize}</dd>
+                </div>
+                {nextDates && (
+                  <div>
+                    <dt>Next trip</dt>
+                    <dd>{nextDates}</dd>
+                  </div>
+                )}
+              </dl>
+              <div className={styles.buy}>
+                <p>
+                  <span className={`numbers ${styles.price}`}>{priceText(featured.priceFrom)}</span>
+                  <span className="small muted">Per person. Flights not included.</span>
+                </p>
+                <ButtonLink to={`/trips/${featured.slug}`}>See the trip</ButtonLink>
+              </div>
             </div>
           </FeatureBand>
         </div>
