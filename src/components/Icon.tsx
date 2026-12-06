@@ -22,6 +22,7 @@ const shapes = {
   ),
   bed: <path d="M3 19v-6h18v6M3 16.500h18M5 13V6h14v7M8.500 13v-3h7v3" />,
   bookmark: <path d="M6 4h12v16l-6-4.5L6 20z" />,
+  arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
   back: <path d="M19 12H5M11 6l-6 6 6 6" />,
   check: <path d="M5 12.500l4.500 4.500L19 7" />,
   minus: <path d="M6 12h12" />,

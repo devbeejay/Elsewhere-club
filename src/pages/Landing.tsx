@@ -1,8 +1,10 @@
 import { SUPPORT_EMAIL } from "../data/contact.ts";
-import { findTrip } from "../data/trips.ts";
+import type { PhotoId } from "../data/photos.ts";
+import { findTrip, trips } from "../data/trips.ts";
+import type { Mood } from "../data/types.ts";
 import { priceText } from "../domain/booking.ts";
 import { departureDates } from "../domain/dates.ts";
-import { filtersToPath, moodOptions, noFilters } from "../domain/search.ts";
+import { filterTrips, filtersToPath, moodOptions, noFilters } from "../domain/search.ts";
 import { ButtonLink } from "../components/Button.tsx";
 import { FeatureBand } from "../components/FeatureBand.tsx";
 import { Icon } from "../components/Icon.tsx";
@@ -23,6 +25,20 @@ const row = [
 ].flatMap(({ id, verb }) => {
   const trip = findTrip(id);
   return trip ? [{ trip, verb }] : [];
+});
+
+/** A picture of each mood's example trip, and how many trips the link leads to. */
+const moodPhoto: Record<Mood, PhotoId> = {
+  eat: "bread",
+  make: "clay",
+  outside: "huts",
+  slow: "sauna",
+  night: "drums",
+};
+
+const moods = moodOptions.map((mood) => {
+  const count = filterTrips(trips, { ...noFilters, mood: mood.id }).length;
+  return { ...mood, photo: moodPhoto[mood.id], count };
 });
 
 const steps = [
@@ -156,14 +172,31 @@ export function Landing() {
         )}
       </section>
 
-      <section className={`container ${styles.section}`}>
-        <h2 className="h2">What do you feel like doing?</h2>
+      <section className={`container ${styles.section}`} aria-labelledby="moods-title">
+        <h2 className="h2" id="moods-title">
+          What do you feel like doing?
+        </h2>
         <ul className={styles.moods}>
-          {moodOptions.map((mood) => (
+          {moods.map((mood) => (
             <li key={mood.id}>
               <Link to={filtersToPath({ ...noFilters, mood: mood.id })}>
+                <Photo
+                  id={mood.photo}
+                  decorative
+                  sizes="(min-width: 48rem) 6rem, 4.5rem"
+                  className={styles.moodPhoto}
+                />
                 <span className={`h2 ${styles.mood}`}>{mood.label}</span>
-                <span className={styles.example}>{mood.example}</span>
+                <span className={styles.leader} aria-hidden="true" />
+                <span className={styles.example}>
+                  <span>{mood.example}</span>
+                  <span className={styles.count}>
+                    {mood.count === 1 ? "1 trip" : `${mood.count} trips`}
+                  </span>
+                </span>
+                <span className={styles.go} aria-hidden="true">
+                  <Icon name="arrow" size={20} />
+                </span>
               </Link>
             </li>
           ))}
