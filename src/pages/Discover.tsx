@@ -282,7 +282,11 @@ export function Discover() {
               {nowhere ? (
                 <>
                   <p className="strong">We don’t have trips in {placeName} yet.</p>
-                  <p>Right now you’ll find us in {listNames(withTrips.map((c) => c.name))}.</p>
+                  <p>
+                    {withTrips.length <= 8
+                      ? `Right now you’ll find us in ${listNames(withTrips.map((c) => c.name))}.`
+                      : `Right now you’ll find us in ${withTrips.length} countries, and more are on the way.`}
+                  </p>
                 </>
               ) : (
                 <p>

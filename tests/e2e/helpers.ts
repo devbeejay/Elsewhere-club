@@ -1,5 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page } from "@playwright/test";
+import { trips } from "../../src/data/trips.ts";
+import { filterTrips, parseFilters } from "../../src/domain/search.ts";
+import { plural } from "../../src/lib/format.ts";
 
 /**
  * Shared steps. Tests find things the way people do, by role, label and visible text, so they
@@ -71,3 +74,7 @@ export async function bookPrivateRoom(page: Page) {
   await agreeAndPay(page, "€1,070");
   await expect(page).toHaveURL("/booked", { timeout: 10_000 });
 }
+
+/** The count Discover shows for an address, worked out from the data so new trips don't break tests. */
+export const tripCount = (search = "") =>
+  plural(filterTrips(trips, parseFilters(trips, search)).length, "trip");

@@ -59,6 +59,12 @@ but a changed experience does.
   `--action`, never raw colours.
 - **Change a photo:** add `public/photos/<id>-<width>.webp` files and an entry in `data/photos.ts`,
   with its licence. It appears on `/photo-credits` automatically.
+- **Add a country:** add one entry to `cards` in `data/cardTrips.ts`, with a country code, one
+  region and one city named exactly as in `public/places/<code>.json`, and one or more feelings.
+  The id and slug come from the title, and it shows on Discover as a card without a page. Give it
+  its own photo (see below), or point `photo` at an existing one until you have one. `npm test`
+  checks the place names, ids and apostrophes; the browser tests work their counts out from the
+  data, so they don't need changing.
 - **Add a trip page:** fill in `details` for a trip in `data/trips.ts`. Its page, dates, prices and
   booking follow. End dates and refund deadlines are calculated from the start date.
 - **Connect real payments:** replace `services/payments.ts` and keep the function's signature. Use

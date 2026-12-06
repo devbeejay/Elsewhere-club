@@ -8,6 +8,7 @@ import {
   freezeToday,
   heading,
   startBooking,
+  tripCount,
 } from "./helpers.ts";
 
 /** Responsive layout, accessibility checks on each screen, and unusual content. */
@@ -79,7 +80,9 @@ test.describe("phone", () => {
     await open.click();
     await expect(page.getByRole("heading", { name: "Filters" })).toBeFocused();
     await page.getByLabel("Pace").selectOption("slow");
-    await expect(page.getByRole("region", { name: "Results" })).toContainText("4 trips");
+    await expect(page.getByRole("region", { name: "Results" })).toContainText(
+      tripCount("?pace=slow"),
+    );
     await page.getByRole("button", { name: "Show trips" }).click();
     await expect(page.getByRole("button", { name: "Filters (1)" })).toBeFocused();
   });
