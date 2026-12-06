@@ -18,7 +18,12 @@ test("shows every trip with its price, and marks which have dates", async ({ pag
   const table = cards(page).filter({ hasText: "The long table" });
   await expect(table).toContainText("From €890");
   await expect(table.getByRole("link", { name: "The long table" })).toBeVisible();
-  const noPage = cards(page).filter({ hasText: "Dinner in six stops" });
+  const naples = cards(page).filter({ hasText: "Dinner in six stops" });
+  await naples.getByRole("link", { name: "Dinner in six stops" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Dinner in six stops");
+  await expect(page.getByText("12–14 March 2027").first()).toBeVisible();
+  await page.goBack();
+  const noPage = cards(page).filter({ hasText: "Hut to hut" });
   await expect(noPage.getByRole("link")).toHaveCount(0);
   await expect(noPage).toContainText("Dates open soon.");
 });
