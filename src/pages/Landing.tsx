@@ -15,9 +15,15 @@ import { useStore } from "../state/store.tsx";
 import styles from "./Landing.module.css";
 
 /** The ordinary row. The route line passes under these, then leaves for the big picture. */
-const row = ["sauna", "drums", "boats", "naples"]
-  .map((id) => findTrip(id))
-  .filter((trip) => trip !== undefined);
+const row = [
+  { id: "sauna", verb: "Sweat" },
+  { id: "drums", verb: "Drum" },
+  { id: "boats", verb: "Drift" },
+  { id: "naples", verb: "Eat" },
+].flatMap(({ id, verb }) => {
+  const trip = findTrip(id);
+  return trip ? [{ trip, verb }] : [];
+});
 
 const steps = [
   {
@@ -99,31 +105,27 @@ export function Landing() {
 
         <div className={`${styles.row} on-dark`}>
           <ul aria-label="More trips">
-            {row.map((trip) => {
-              const picture = (
-                <>
-                  <Photo
-                    id={trip.photo}
-                    decorative
-                    priority
-                    sizes="(min-width: 64rem) 9rem, 25vw"
-                  />
-                  <span className="small">
-                    {trip.place.split(",")[0]}
-                    <span className="visually-hidden">: {trip.title}</span>
-                  </span>
-                </>
-              );
+            {row.map(({ trip, verb }) => {
+              const place = trip.place.split(",")[0] ?? trip.place;
+              // Trips without a page yet open the list at that trip, where it says when dates open.
+              const to = trip.details
+                ? `/trips/${trip.slug}`
+                : filtersToPath({ ...noFilters, place });
               return (
                 <li key={trip.id}>
-                  {trip.details ? (
-                    <Link to={`/trips/${trip.slug}`}>{picture}</Link>
-                  ) : (
-                    <div>
-                      {picture}
-                      <span className={`small ${styles.soon}`}>Dates soon</span>
-                    </div>
-                  )}
+                  <Link to={to}>
+                    <Photo
+                      id={trip.photo}
+                      decorative
+                      priority
+                      sizes="(min-width: 64rem) 9rem, 25vw"
+                    />
+                    <span className={styles.tag}>
+                      <span className={styles.verb}>{verb}</span>{" "}
+                      <span className={styles.where}>in {place}</span>
+                      <span className="visually-hidden">: {trip.title}</span>
+                    </span>
+                  </Link>
                 </li>
               );
             })}

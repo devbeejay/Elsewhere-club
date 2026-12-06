@@ -84,13 +84,18 @@ test("each page moves focus to its heading and names the tab", async ({ page }) 
   await expect(page).toHaveTitle("The long table | Elsewhere Club");
 });
 
-test("the landing hero links its pictures to trips that have a page", async ({ page }) => {
+test("the landing hero links each picture to its trip, or to the list when dates aren't out", async ({
+  page,
+}) => {
   await page.goto("/");
   const more = page.getByRole("list", { name: "More trips" });
-  await expect(more.getByRole("link")).toHaveCount(2);
-  await expect(more.getByRole("listitem").filter({ hasText: "Dakar" })).toContainText("Dates soon");
-  await more.getByRole("link", { name: /^Tampere\b.*Hot, cold, repeat$/ }).click();
+  await expect(more.getByRole("link")).toHaveCount(4);
+  await more.getByRole("link", { name: /^Sweat in Tampere\b.*Hot, cold, repeat$/ }).click();
   await expect(page).toHaveTitle("Hot, cold, repeat | Elsewhere Club");
+  await page.goBack();
+  await more.getByRole("link", { name: /^Drum in Dakar\b.*Learn the beat$/ }).click();
+  await expect(page).toHaveURL(/\/trips\?place=Dakar/);
+  await expect(page.getByRole("heading", { name: "Learn the beat" })).toBeVisible();
   await page.goBack();
   await page.getByRole("link", { name: "Clay and salt" }).click();
   await expect(page).toHaveTitle("Clay and salt | Elsewhere Club");
