@@ -273,16 +273,87 @@
 }
 
 .feature {
-  --stack: var(--space-3);
+  --stack: var(--space-4);
 }
 
-.feature a {
-  display: inline-flex;
+/* A short stretch of route leads into the place name. */
+.place {
+  display: flex;
   align-items: center;
-  align-self: flex-start;
-  min-height: 2.75rem;
-  color: var(--text);
+  gap: var(--space-3);
   font-weight: 600;
+}
+
+.place::before {
+  content: "";
+  width: var(--space-8);
+  height: 3px;
+  border-radius: var(--radius-full);
+  background: var(--route);
+}
+
+.facts {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-2) 0;
+  padding-block: var(--space-4);
+  border-block: 1px solid var(--border-strong);
+}
+
+/* On a phone each fact is one line: label on the left, value on the right. */
+.facts > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+}
+
+.facts dt {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+}
+
+.buy p {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 48rem) {
+  .feature {
+    padding-block: var(--space-4);
+  }
+
+  .facts {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+  }
+
+  .facts > div {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0;
+  }
+}
+
+.price {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
 }
 
 .how {
