@@ -78,5 +78,4 @@ and health answers are never stored, so a refresh asks for them again.
 - Places held during checkout, so nobody loses one at payment
 - Photography of the actual trips, with permission from the people in it, and checked travel and
   safety information
-- Fonts served from your own domain, instead of Google Fonts
 - Remove the `X-Robots-Tag` header in `vercel.json`, which keeps the site out of search results
