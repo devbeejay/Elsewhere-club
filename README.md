@@ -63,6 +63,11 @@ but a changed experience does.
   booking follow. End dates and refund deadlines are calculated from the start date.
 - **Connect real payments:** replace `services/payments.ts` and keep the function's signature. Use
   the provider's hosted card fields, and send `key` as the idempotency key.
+- **Place lists:** the country, region and city dropdowns on Discover use the
+  [Countries States Cities Database](https://github.com/dr5hn/countries-states-cities-database)
+  (ODbL 1.0, credited on `/photo-credits`). `node scripts/build-places.mjs` rebuilds
+  `data/countries.ts` (bundled) and `public/places/<code>.json` (fetched when a country is picked).
+  Each trip's `location` must use names from those files; a unit test checks this.
 - **Test payment problems:** open any page with `?payment=declined` or `?payment=sold-out`. It
   affects the next payment only.
 

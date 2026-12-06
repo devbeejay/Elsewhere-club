@@ -25,3 +25,7 @@ export const plural = (count: number, one: string, many = `${one}s`) =>
 
 export const classes = (...names: (string | false | null | undefined)[]) =>
   names.filter(Boolean).join(" ");
+
+/** “Finland, Greece and Italy”. */
+export const listNames = (names: string[]) =>
+  new Intl.ListFormat("en-GB", { type: "conjunction" }).format(names);

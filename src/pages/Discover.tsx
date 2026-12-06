@@ -1,30 +1,40 @@
 import { useEffect, useRef, useState } from "react";
 import { trips } from "../data/trips.ts";
 import {
-  activeKeys,
+  chipKeys,
+  choosePlace,
+  countryGroups,
+  countryName,
+  deepestPlace,
   filterLabel,
   filtersToPath,
   filterTrips,
   moodOptions,
   mostLimiting,
   noFilters,
+  noTripsInPlace,
   parseFilters,
   selectFilters,
+  withoutFilter,
+  type FilterKey,
   type Filters,
+  type PlaceKey,
 } from "../domain/search.ts";
 import { BottomBar } from "../components/BottomBar.tsx";
 import { Button } from "../components/Button.tsx";
-import { SelectField, TextField } from "../components/Form.tsx";
+import { SelectField } from "../components/Form.tsx";
 import { Icon } from "../components/Icon.tsx";
 import { Footer, Shell } from "../components/Shell.tsx";
 import { TripCard } from "../components/TripCard.tsx";
-import { plural } from "../lib/format.ts";
+import { listNames, plural } from "../lib/format.ts";
 import { Link, navigate, useLocation, usePage } from "../lib/router.tsx";
+import { useRegions } from "../lib/places.ts";
 import { useIsWide } from "../lib/useMediaQuery.ts";
 import { toggleItem, useStore } from "../state/store.tsx";
 import styles from "./Discover.module.css";
 
 const selects = selectFilters(trips);
+const { withTrips, others } = countryGroups(trips);
 
 export function Discover() {
   usePage("Discover trips");
@@ -43,9 +53,24 @@ export function Discover() {
   useEffect(() => update({ browsePath: path }), [path, update]);
 
   // Filters replace the current entry, so Back leaves the list instead of undoing each choice.
-  const apply = (change: Partial<Filters>) =>
-    navigate(filtersToPath({ ...filters, ...change }), { replace: true });
+  const go = (next: Filters) => navigate(filtersToPath(next), { replace: true });
+  const apply = (change: Partial<Filters>) => go({ ...filters, ...change });
+  const remove = (key: FilterKey) => go(withoutFilter(filters, key));
+  const pick = (key: PlaceKey, value: string) => go(choosePlace(filters, key, value));
   const clear = () => apply(noFilters);
+
+  const regionList = useRegions(filters.country);
+  const regions = regionList.status === "ready" ? regionList.regions : [];
+  const region = regions.find((item) => item.name === filters.region);
+  const cities = region?.cities ?? [];
+
+  // Once a country's list arrives, drop a region or city from the address that isn't in it.
+  const unknownRegion = regionList.status === "ready" && filters.region !== "" && !region;
+  const unknownCity = region !== undefined && filters.city !== "" && !cities.includes(filters.city);
+  useEffect(() => {
+    if (unknownRegion) go(withoutFilter(filters, "region"));
+    else if (unknownCity) go(withoutFilter(filters, "city"));
+  });
 
   const closePanel = () => {
     setPanelOpen(false);
@@ -102,15 +127,76 @@ export function Discover() {
     );
   }
 
+  const place = deepestPlace(filters);
+  const placeName = place ? filterLabel(trips, filters, place) : "";
+  const nowhere = noTripsInPlace(trips, filters);
   const placeField = (
-    <TextField
-      type="search"
-      label="Have a place in mind?"
-      placeholder="Country or region"
-      autoComplete="off"
-      value={filters.place}
-      onChange={(event) => apply({ place: event.target.value })}
-    />
+    <fieldset className={styles.place}>
+      <legend className="strong">Have a place in mind?</legend>
+      <SelectField
+        label={<span className="small">Country</span>}
+        value={filters.country}
+        onChange={(event) => pick("country", event.target.value)}
+      >
+        <option value="">Anywhere</option>
+        <optgroup label="Where we have trips">
+          {withTrips.map((country) => (
+            <option key={country.code} value={country.code}>
+              {country.name}
+            </option>
+          ))}
+        </optgroup>
+        <optgroup label="Everywhere else">
+          {others.map((country) => (
+            <option key={country.code} value={country.code}>
+              {country.name}
+            </option>
+          ))}
+        </optgroup>
+      </SelectField>
+
+      {regionList.status === "loading" && (
+        <p className="small muted" role="status">
+          Finding places in {countryName(filters.country)}…
+        </p>
+      )}
+      {regionList.status === "failed" && (
+        <p className="small" role="status">
+          We couldn’t load places in {countryName(filters.country)}.{" "}
+          <Button variant="link" onClick={regionList.retry}>
+            Try again
+          </Button>
+        </p>
+      )}
+      {regions.length > 0 && (
+        <SelectField
+          label={<span className="small">State or region</span>}
+          value={region ? filters.region : ""}
+          onChange={(event) => pick("region", event.target.value)}
+        >
+          <option value="">Anywhere in {countryName(filters.country)}</option>
+          {regions.map((item) => (
+            <option key={item.name} value={item.name}>
+              {item.name}
+            </option>
+          ))}
+        </SelectField>
+      )}
+      {cities.length > 0 && (
+        <SelectField
+          label={<span className="small">City or area</span>}
+          value={cities.includes(filters.city) ? filters.city : ""}
+          onChange={(event) => pick("city", event.target.value)}
+        >
+          <option value="">Anywhere in {filters.region}</option>
+          {cities.map((city) => (
+            <option key={city} value={city}>
+              {city}
+            </option>
+          ))}
+        </SelectField>
+      )}
+    </fieldset>
   );
   const selectCount = selects.filter((filter) => filters[filter.key]).length;
 
@@ -174,37 +260,46 @@ export function Discover() {
             <div role="status">
               <h2 className="title">{result}</h2>
             </div>
-            {activeKeys(filters)
-              .filter((key) => key !== "mood")
-              .map((key) => {
-                const label = filterLabel(trips, filters, key);
-                return (
-                  <button
-                    key={key}
-                    type="button"
-                    className={`small strong ${styles.chip}`}
-                    aria-label={`Remove filter: ${label}`}
-                    onClick={() => apply({ [key]: "" })}
-                  >
-                    {label}
-                    <Icon name="close" size={16} stroke={2.5} />
-                  </button>
-                );
-              })}
+            {chipKeys(filters).map((key) => {
+              const label = filterLabel(trips, filters, key);
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  className={`small strong ${styles.chip}`}
+                  aria-label={`Remove filter: ${label}`}
+                  onClick={() => remove(key)}
+                >
+                  {label}
+                  <Icon name="close" size={16} stroke={2.5} />
+                </button>
+              );
+            })}
           </div>
 
           {!found.length && (
             <div className={styles.none}>
-              <p>
-                {limiting
-                  ? `Removing ${filterLabel(trips, filters, limiting.key)} would show ${plural(limiting.count, "trip")}.`
-                  : "Try clearing your filters and starting with what you feel like doing."}
-              </p>
+              {nowhere ? (
+                <>
+                  <p className="strong">We don’t have trips in {placeName} yet.</p>
+                  <p>Right now you’ll find us in {listNames(withTrips.map((c) => c.name))}.</p>
+                </>
+              ) : (
+                <p>
+                  {limiting
+                    ? `Removing ${filterLabel(trips, filters, limiting.key)} would show ${plural(limiting.count, "trip")}.`
+                    : "Try clearing your filters and starting with what you feel like doing."}
+                </p>
+              )}
               <div className={styles.actions}>
-                {limiting && (
-                  <Button onClick={() => apply({ [limiting.key]: "" })}>
-                    Remove {filterLabel(trips, filters, limiting.key)}
-                  </Button>
+                {nowhere ? (
+                  <Button onClick={() => remove("country")}>Show trips anywhere</Button>
+                ) : (
+                  limiting && (
+                    <Button onClick={() => remove(limiting.key)}>
+                      Remove {filterLabel(trips, filters, limiting.key)}
+                    </Button>
+                  )
                 )}
                 <Button variant="secondary" onClick={clear}>
                   Clear everything

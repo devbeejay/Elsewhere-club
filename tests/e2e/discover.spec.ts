@@ -28,11 +28,47 @@ test("shows every trip with its price, and marks which have dates", async ({ pag
   await expect(noPage).toContainText("Dates open soon.");
 });
 
-test("a place search ignores accents, case and spaces", async ({ page }) => {
+test("places narrow from country to region to city, and stepping out widens again", async ({
+  page,
+}) => {
   await page.goto("/trips");
-  await page.getByLabel("Have a place in mind?").fill("  ALENTÉJO ");
+  const place = page.getByRole("group", { name: "Have a place in mind?" });
+  await expect(place.getByLabel("State or region")).toHaveCount(0);
+
+  await place.getByLabel("Country").selectOption({ label: "Portugal" });
   await expect(count(page)).toHaveText("1 trip");
+  await place.getByLabel("State or region").selectOption("Évora");
+  await place.getByLabel("City or area").selectOption("Évora");
+  await expect(page).toHaveURL("/trips?country=PT&region=%C3%89vora&city=%C3%89vora");
   await expect(cards(page)).toContainText("The long table");
+
+  // A new country starts afresh, with its own regions.
+  await place.getByLabel("Country").selectOption({ label: "Finland" });
+  await expect(page).toHaveURL("/trips?country=FI");
+  await expect(place.getByLabel("City or area")).toHaveCount(0);
+  await place.getByLabel("State or region").selectOption("Pirkanmaa");
+  await expect(cards(page)).toContainText("Hot, cold, repeat");
+  await page.getByRole("button", { name: "Remove filter: Pirkanmaa" }).click();
+  await expect(page).toHaveURL("/trips?country=FI");
+  await expect(page.getByRole("button", { name: "Remove filter: Finland" })).toBeVisible();
+});
+
+test("a place without trips says so, and one click shows trips anywhere", async ({ page }) => {
+  await page.goto("/trips?country=NG&region=Lagos&city=Ikeja");
+  await expect(
+    page.getByRole("group", { name: "Have a place in mind?" }).getByLabel("City or area"),
+  ).toHaveValue("Ikeja");
+  await expect(count(page)).toHaveText("No trips match");
+  await expect(page.getByText("We don’t have trips in Ikeja yet.")).toBeVisible();
+  await expect(page.getByText(/find us in Finland, Greece, .* and Slovenia\./)).toBeVisible();
+  await page.getByRole("button", { name: "Show trips anywhere" }).click();
+  await expect(page).toHaveURL("/trips");
+  await expect(count(page)).toHaveText("8 trips");
+});
+
+test("a region or city that isn’t in the country’s list is dropped", async ({ page }) => {
+  await page.goto("/trips?country=PT&region=Atlantis");
+  await expect(page).toHaveURL("/trips?country=PT");
 });
 
 test("no results suggests the filter to remove, and removing it brings trips back", async ({

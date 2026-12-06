@@ -49,11 +49,23 @@ export interface TripDetails {
   fellowTravellers: { id: string; name: string; text: string }[];
 }
 
+export interface TripLocation {
+  /** ISO 3166-1 alpha-2, such as "PT". */
+  country: string;
+  /** Every state or region the trip spends time in. */
+  regions: string[];
+  /** Towns and cities it visits. Empty when the place lists don’t have them. */
+  cities: string[];
+}
+
 export interface Trip {
   id: string;
   slug: string;
   title: string;
+  /** How the trip is shown, such as “Alentejo, Portugal”. */
   place: string;
+  /** Where the place filter finds it. Names match public/places, so a dropdown can pick them. */
+  location: TripLocation;
   summary: string;
   photo: PhotoId;
   moods: Mood[];
