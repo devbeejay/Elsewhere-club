@@ -289,9 +289,28 @@
   margin-top: var(--space-8);
 }
 
+/* Questions: the intro sits beside the list on wide screens, so the section uses the full width. */
+.faq {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.faqIntro {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  max-width: 34rem;
+}
+
+.faqIntro a {
+  color: var(--text-link);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+
 .questions {
-  max-width: 50rem;
-  margin-top: var(--space-4);
   border-bottom: 1px solid var(--border-strong);
 }
 
@@ -303,8 +322,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 4rem;
-  padding-block: var(--space-3);
+  min-height: 4.5rem;
+  padding-block: var(--space-4);
   cursor: pointer;
   font-weight: 600;
   gap: var(--space-6);
@@ -315,25 +334,59 @@
   display: none;
 }
 
-.questions summary::after {
+.toggle {
+  display: grid;
   flex: none;
-  content: "+" / "";
-  font-size: 1.75rem;
-  font-weight: 400;
-  line-height: 1;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  place-items: center;
 }
 
-.questions [open] summary::after {
-  content: "\2212" / "";
+.questions summary:hover .toggle {
+  border-color: var(--text);
 }
 
-.questions summary:hover {
-  color: var(--text-link);
+.questions [open] .toggle {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--text-on-dark);
+}
+
+.questions [open] .whenClosed,
+.questions details:not([open]) .whenOpen {
+  display: none;
 }
 
 .questions details p {
-  max-width: 37.5rem;
+  max-width: 40rem;
   padding-bottom: var(--space-6);
+}
+
+/* Answers slide open where the browser supports it. Elsewhere they appear at once. */
+@media (prefers-reduced-motion: no-preference) {
+  .questions details {
+    interpolate-size: allow-keywords;
+  }
+
+  .questions details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 200ms ease-out,
+      content-visibility 200ms allow-discrete;
+  }
+
+  .questions details[open]::details-content {
+    height: auto;
+  }
+
+  .toggle {
+    transition:
+      background-color 150ms,
+      border-color 150ms;
+  }
 }
 
 .last {
@@ -341,8 +394,7 @@
 }
 
 @media (min-width: 48rem) {
-  .moods,
-  .questions {
+  .moods {
     margin-top: var(--space-8);
   }
 
@@ -353,6 +405,25 @@
   .questions summary {
     font-size: 1.25rem;
     line-height: 1.3;
+  }
+
+  /* Keeps answers clear of the toggle column. */
+  .questions details p {
+    padding-right: calc(2.5rem + var(--space-6));
+  }
+}
+
+@media (min-width: 64rem) {
+  .faq {
+    align-items: start;
+    gap: var(--space-16);
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+  }
+
+  /* Stays in view while people read down the answers. */
+  .faqIntro {
+    position: sticky;
+    top: var(--space-8);
   }
 }
 
