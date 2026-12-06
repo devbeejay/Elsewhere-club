@@ -545,7 +545,142 @@ export const trips: Trip[] = [
     priceFrom: 540,
     months: [3, 11],
     suits: ["solo", "two", "group"],
-    details: null,
+    details: {
+      length: "Three days",
+      intro:
+        "A long weekend of eating your way across Naples with up to nine people you haven’t met yet.",
+      facts: {
+        pace: "Up to 10 km of walking a day, and two late nights",
+        group: "One host with you throughout",
+        solo: "Every meal is shared, so nobody eats alone",
+        room: "Two nights in a flat in the old town",
+      },
+      story: [
+        "You’ll stay in a flat in the old town and eat most things standing up, at a counter or on a step. Nothing is booked, because the places worth eating at don’t take bookings.",
+        "Each evening is one dinner spread over six stops, from something fried to a late espresso. Some nights end after midnight. You can head back whenever you like.",
+      ],
+      itinerary: [
+        {
+          title: "Friday: bring an appetite",
+          moments: [
+            {
+              time: "Afternoon",
+              title: "Meet at Napoli Centrale",
+              text: "Chiara walks you to the flat. Drop your bag and find a coffee.",
+            },
+            {
+              time: "Evening",
+              title: "Six stops, one dinner",
+              text: "Fried pizza, a plate of pasta, then wherever Chiara spots a queue.",
+              detour: true,
+            },
+          ],
+        },
+        {
+          title: "Saturday: market to midnight",
+          moments: [
+            {
+              time: "Morning",
+              title: "Taste your way through the market",
+              text: "Walk the Pignasecca with Chiara and try whatever the stallholders hand you.",
+            },
+            {
+              time: "Afternoon",
+              title: "Free time",
+              text: "Sleep if you can. It’s going to be a late one.",
+            },
+            {
+              time: "Evening",
+              title: "Dinner up the hill",
+              text: "Leave the old town on the funicular and eat where the neighbours do.",
+              detour: true,
+            },
+          ],
+        },
+        {
+          title: "Sunday: one more stop",
+          moments: [
+            {
+              time: "Midday",
+              title: "Sunday lunch at a family table",
+              text: "The ragù has been on since 6:00. Stir it once, then eat it slowly.",
+              detour: true,
+            },
+            {
+              time: "Afternoon",
+              title: "Back at Napoli Centrale",
+              text: "You’ll be there by 15:00 Italian time.",
+            },
+          ],
+        },
+      ],
+      bandPhoto: "table",
+      host: {
+        name: "Chiara",
+        bio: [
+          "Chiara Esposito grew up above a bakery in the Sanità and still knows which counters are worth the queue.",
+          "Chiara meets you at the station, leads every stop and walks anyone back who wants an early night. You’ll get a direct number before you travel.",
+        ],
+      },
+      suited: [
+        "You’d rather graze than sit through three courses",
+        "You’re happy to stay out late",
+        "You like a city loud and busy",
+      ],
+      unsuited: [
+        "You want a quiet weekend or early nights",
+        "You need step-free access, as the old town is steep and cobbled",
+        "You avoid wheat or dairy, as nearly every stop serves both",
+      ],
+      schedule: "Every trip runs Friday to Sunday.",
+      included: [
+        "Two nights in the flat",
+        "Both breakfasts and every dinner stop",
+        "Market tastings and Sunday lunch",
+        "Funicular and metro tickets",
+      ],
+      excluded: [
+        "Flights and travel to Naples",
+        "Travel insurance and visa fees",
+        "Saturday lunch",
+      ],
+      minimumPeople: 6,
+      places: 10,
+      nights: 2,
+      roomPrice: { shared: 540, private: 650 },
+      extraNight: {
+        label: "Thursday night",
+        text: "Stay at the flat the night before, with breakfast.",
+        price: 80,
+      },
+      departures: [
+        { id: "mar", start: "2027-03-12", placesLeft: 4 },
+        { id: "nov", start: "2027-11-05", placesLeft: 9 },
+      ],
+      meeting: {
+        point: "Napoli Centrale station",
+        by: "16:00 Italian time",
+        travel: "Naples airport is about 20 minutes away by bus.",
+        summary:
+          "Meet at Napoli Centrale station on Friday by 16:00 Italian time. Naples airport is about 20 minutes away by bus.",
+      },
+      visa: {
+        label: "Italy’s official visa site",
+        url: "https://vistoperitalia.esteri.it/?lang=en",
+      },
+      needsHint: "Tell us about allergies, as most stops serve wheat, dairy or seafood.",
+      confirmationTitle: "Save your appetite for Naples",
+      countdownName: "Naples",
+      arrivalNote: "bring an appetite",
+      fellowTravellers: [
+        { id: "priya", name: "Priya", text: "I’ll try anything once, and twice if it’s fried." },
+        {
+          id: "jonas",
+          name: "Jonas",
+          text: "First trip on my own. Night owl, happy to find the last espresso.",
+        },
+      ],
+    },
   },
   {
     id: "huts",

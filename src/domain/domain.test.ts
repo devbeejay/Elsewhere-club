@@ -115,3 +115,36 @@ test("details are only required when they apply", () => {
   assert.deepEqual(validateDetails({ ...solo, room: "private" }, contact, noPrivateAnswers), {});
   assert.ok(validateDetails(solo, { ...contact, phone: "07700 900123" }, noPrivateAnswers).phone);
 });
+
+test("every trip page agrees with its card and its schedule", () => {
+  const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const withPages = trips.filter((trip) => trip.details);
+  assert.deepEqual(
+    withPages.map((trip) => trip.id),
+    ["table", "clay", "sauna", "naples"],
+  );
+  for (const trip of withPages as BookableTrip[]) {
+    const { details } = trip;
+    assert.equal(details.roomPrice.shared, trip.priceFrom, trip.id);
+    assert.equal(details.nights, trip.days - 1, trip.id);
+    assert.equal(details.itinerary.length, trip.days, trip.id);
+    assert.ok(trip.groupSize.endsWith(`${details.places} people`), trip.id);
+    for (const departure of details.departures) {
+      const start = new Date(`${departure.start}T12:00:00Z`);
+      assert.ok(
+        details.schedule.startsWith(`Every trip runs ${weekdays[start.getUTCDay()]}`),
+        `${trip.id} ${departure.id}`,
+      );
+      assert.ok(departure.placesLeft <= details.places, `${trip.id} ${departure.id}`);
+    }
+  }
+});
+
+test("Naples runs Friday to Sunday and is priced from the card", () => {
+  const naples = bookable("naples");
+  const march = departureDates(naples, findDeparture(naples, "mar"));
+  assert.equal(march.label, "12–14 March 2027");
+  assert.equal(march.arrival, "Friday 12 March");
+  const draft = { ...startDraft(naples, "mar", null, null), room: "private" as const };
+  assert.equal(getQuote(naples, { ...draft, arriveEarly: true })?.total, 650 + 80);
+});
