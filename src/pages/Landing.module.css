@@ -383,6 +383,11 @@
   margin-top: var(--section);
 }
 
+/*
+ * Each mood is a row you can pick: a small picture of its example trip, hung at a slight angle
+ * like the hero's tags, then a dotted stretch of route that leads to the trip it suggests.
+ * Pointing at a row straightens the picture and turns the dots into solid route.
+ */
 .moods {
   margin-top: var(--space-4);
   border-bottom: 1px solid var(--border-strong);
@@ -393,27 +398,101 @@
 }
 
 .moods a {
-  display: flex;
-  flex-wrap: wrap;
-  align-content: center;
-  align-items: baseline;
-  justify-content: space-between;
-  min-height: 4.75rem;
-  padding-block: var(--space-3);
-  column-gap: var(--space-8);
+  display: grid;
+  grid-template-columns: 4rem 1fr auto;
+  grid-template-areas:
+    "photo mood go"
+    "photo example go";
+  align-items: center;
+  column-gap: var(--space-4);
+  row-gap: var(--space-1);
+  padding-block: var(--space-4);
   color: var(--text);
   text-decoration: none;
 }
 
-.moods a:hover .mood {
-  text-decoration: underline;
-  text-decoration-color: var(--route);
-  text-decoration-thickness: 3px;
-  text-underline-offset: 0.375rem;
+.moodPhoto {
+  grid-area: photo;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-control);
+  object-fit: cover;
+  rotate: -3deg;
+}
+
+.moods li:nth-child(even) .moodPhoto {
+  rotate: 2.5deg;
+}
+
+.mood {
+  grid-area: mood;
+  align-self: end;
+}
+
+@media (width < 48rem) {
+  .mood {
+    font-size: 1.375rem;
+  }
+}
+
+.leader {
+  display: none;
 }
 
 .moods .example {
+  display: grid;
+  grid-area: example;
+  align-self: start;
   color: var(--text-muted);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.count {
+  color: var(--text-link);
+  font-weight: 600;
+}
+
+/* The arrow sits in a ring, like the route's end dot, and fills with orange when chosen. */
+.go {
+  display: grid;
+  grid-area: go;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  color: var(--text);
+}
+
+.moods a:hover .moodPhoto,
+.moods a:focus-visible .moodPhoto {
+  rotate: 0deg;
+}
+
+.moods a:hover .go,
+.moods a:focus-visible .go {
+  border-color: var(--action);
+  background: var(--action);
+  color: var(--action-text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .moodPhoto {
+    transition: rotate 200ms ease-out;
+  }
+
+  .go {
+    transition:
+      background-color 150ms,
+      border-color 150ms,
+      translate 200ms ease-out;
+  }
+
+  .moods a:hover .go,
+  .moods a:focus-visible .go {
+    translate: var(--space-1) 0;
+  }
 }
 
 .feature {
@@ -622,8 +701,40 @@
     margin-top: var(--space-8);
   }
 
+  /* Wide screens: one line per mood, with the dotted route filling the space between. */
   .moods a {
-    min-height: 5.5rem;
+    grid-template-columns: 5.5rem auto minmax(var(--space-8), 1fr) minmax(0, 18rem) auto;
+    grid-template-areas: "photo mood leader example go";
+    column-gap: var(--space-6);
+    padding-block: var(--space-4);
+  }
+
+  .mood {
+    align-self: center;
+  }
+
+  .leader {
+    display: block;
+    grid-area: leader;
+    height: 0;
+    border-top: 3px dotted var(--border-strong);
+  }
+
+  .moods a:hover .leader,
+  .moods a:focus-visible .leader {
+    border-top-style: solid;
+    border-top-color: var(--route);
+  }
+
+  .moods .example {
+    align-self: center;
+    font-size: 1rem;
+    text-align: right;
+  }
+
+  .go {
+    width: 3rem;
+    height: 3rem;
   }
 
   .questions summary {
