@@ -19,14 +19,17 @@ const row: PhotoId[] = ["sauna", "drums", "boats", "naples"];
 
 const steps = [
   {
+    time: "Step 1",
     title: "Start with a feeling",
     text: "Choose the kind of days you want. Every trip tells you what it’s really like, and who it won’t suit.",
   },
   {
+    time: "Step 2",
     title: "Book your seat",
     text: "Come alone, as a pair or with friends. Everyone can pay their own share.",
   },
   {
+    time: "Step 3",
     title: "Go somewhere else",
     text: "Meet your host, find your group and leave the usual route.",
     detour: true,
@@ -151,18 +154,30 @@ export function Landing() {
               <li key={step.title}>
                 {index < 2 && (
                   <svg aria-hidden="true" viewBox="0 0 100 80" preserveAspectRatio="none">
-                    <path d={index === 0 ? "M0 8H100" : "M0 8H50C78 8 72 72 100 72"} />
+                    <path
+                      d={index === 0 ? "M0 8H100" : "M0 8H50C78 8 72 72 100 72"}
+                      pathLength={1}
+                    />
                   </svg>
                 )}
                 <span aria-hidden="true" className={styles.stop} />
+                <p className={`small muted ${styles.step}`}>{step.time}</p>
                 <h3 className="h3">{step.title}</h3>
                 <p>{step.text}</p>
+                {step.detour && (
+                  <ButtonLink to="/trips" variant="secondary" className={styles.next}>
+                    Find your elsewhere
+                  </ButtonLink>
+                )}
               </li>
             ))}
           </ol>
         ) : (
           <div className={styles.how}>
             <Timeline items={steps} titleClass="title" />
+            <ButtonLink to="/trips" variant="secondary" className={styles.next}>
+              Find your elsewhere
+            </ButtonLink>
           </div>
         )}
       </section>

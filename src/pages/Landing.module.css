@@ -289,6 +289,15 @@
   margin-top: var(--space-8);
 }
 
+/* The route ends in a way in: the next thing to do sits under the last step. */
+.next {
+  margin-top: var(--space-6);
+}
+
+.how .next {
+  margin-left: 3.5rem;
+}
+
 /* Questions: the intro sits beside the list on wide screens, so the section uses the full width. */
 .faq {
   display: grid;
@@ -429,9 +438,12 @@
 
 /* The route line runs across the page and drops at the third step. */
 .route {
+  --gap: var(--space-12);
+  --drop: var(--space-16);
+
   display: grid;
   margin-top: var(--space-12);
-  gap: var(--space-8);
+  gap: var(--gap);
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
@@ -441,24 +453,27 @@
 }
 
 .route li:last-child {
-  margin-top: var(--space-16);
+  margin-top: var(--drop);
 }
 
-.route p {
-  max-width: 18.75rem;
-  margin-top: var(--space-2);
+.step {
+  margin-bottom: var(--space-2);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
-.route li:nth-child(2) h3 {
-  max-width: 11.25rem;
+.route p:not(.step) {
+  max-width: 20rem;
+  margin-top: var(--space-3);
 }
 
+/* Each segment ends under the next stop, so it reaches across the gap exactly. */
 .route svg {
   position: absolute;
   top: 0;
   left: 0;
-  width: calc(100% + 2.5rem);
-  height: 5rem;
+  width: calc(100% + var(--gap));
+  height: calc(var(--drop) + 1rem);
   overflow: visible;
 }
 
@@ -471,6 +486,7 @@
 
 .stop {
   position: absolute;
+  z-index: 1;
   top: 0;
   left: 0;
   width: 1rem;
@@ -480,6 +496,39 @@
   background: var(--surface-page);
 }
 
+/* Where the route arrives: a filled stop inside an orange ring, so the destination reads first. */
 .route li:last-child .stop {
   background: var(--text);
+  box-shadow:
+    0 0 0 0.25rem var(--surface-page),
+    0 0 0 0.375rem var(--route);
+}
+
+/* Where scroll-driven animation is supported, the route draws itself as the section comes in. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .route {
+      view-timeline-name: --how;
+    }
+
+    .route path {
+      animation: draw-bend linear both;
+      animation-timeline: --how;
+      stroke-dasharray: 1;
+    }
+
+    .route li:nth-child(1) path {
+      animation-range: entry 40% cover 35%;
+    }
+
+    .route li:nth-child(2) path {
+      animation-range: cover 35% cover 50%;
+    }
+
+    .route li:last-child .stop {
+      animation: arrive linear both;
+      animation-range: cover 48% cover 54%;
+      animation-timeline: --how;
+    }
+  }
 }
