@@ -13,6 +13,7 @@ import {
   mostLimiting,
   noFilters,
   noTripsInPlace,
+  PAGE_SIZE,
   parseFilters,
   selectFilters,
   withoutFilter,
@@ -51,6 +52,22 @@ export function Discover() {
   const path = filtersToPath(filters);
 
   useEffect(() => update({ browsePath: path }), [path, update]);
+
+  // New filters start again from the first batch.
+  const [batch, setBatch] = useState({ path, count: PAGE_SIZE });
+  const shownCount = batch.path === path ? batch.count : PAGE_SIZE;
+  const shown = found.slice(0, shownCount);
+  const list = useRef<HTMLUListElement>(null);
+  const seeMore = () => {
+    setBatch({ path, count: shownCount + PAGE_SIZE });
+    // Focus moves to the first new card, so keyboard and screen reader users carry on from there.
+    requestAnimationFrame(() => {
+      const title = list.current?.children[shownCount]?.querySelector("h3");
+      if (!title) return;
+      title.tabIndex = -1;
+      title.focus();
+    });
+  };
 
   // Filters replace the current entry, so Back leaves the list instead of undoing each choice.
   const go = (next: Filters) => navigate(filtersToPath(next), { replace: true });
@@ -312,8 +329,8 @@ export function Discover() {
             </div>
           )}
 
-          <ul className={styles.trips}>
-            {found.map((trip) => (
+          <ul ref={list} className={styles.trips}>
+            {shown.map((trip) => (
               <TripCard
                 key={trip.id}
                 trip={trip}
@@ -324,6 +341,18 @@ export function Discover() {
               />
             ))}
           </ul>
+          {found.length > PAGE_SIZE && (
+            <div className={styles.more}>
+              <p className="small muted">
+                Showing {shown.length} of {found.length}
+              </p>
+              {shown.length < found.length && (
+                <Button variant="secondary" onClick={seeMore}>
+                  See more
+                </Button>
+              )}
+            </div>
+          )}
           <p className={`small muted ${styles.prices}`}>
             Prices are per person in euros. Flights not included.
           </p>

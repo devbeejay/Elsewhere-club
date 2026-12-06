@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 import { freezeToday, tripCount } from "./helpers.ts";
 import { trips } from "../../src/data/trips.ts";
+import { PAGE_SIZE } from "../../src/domain/search.ts";
 
 /** Finding a trip: moods, filters, search and saving. */
 
@@ -15,7 +16,7 @@ const cards = (page: import("@playwright/test").Page) =>
 test("shows every trip with its price, and marks which have dates", async ({ page }) => {
   await page.goto("/trips");
   await expect(count(page)).toHaveText(tripCount());
-  await expect(cards(page)).toHaveCount(trips.length);
+  await expect(cards(page)).toHaveCount(Math.min(PAGE_SIZE, trips.length));
   const table = cards(page).filter({ hasText: "The long table" });
   await expect(table).toContainText("From €890");
   await expect(table.getByRole("link", { name: "The long table" })).toBeVisible();
@@ -140,4 +141,30 @@ test("questions: the first answer shows, each opens by keyboard, and help is one
     "href",
     "mailto:help@elsewhere.example",
   );
+});
+
+test("shows ten trips at first, and See more adds the next ten", async ({ page }) => {
+  await page.goto("/trips");
+  const more = page.getByRole("button", { name: "See more" });
+  await expect(page.getByText(`Showing ${PAGE_SIZE} of ${trips.length}`)).toBeVisible();
+  await more.click();
+  await expect(cards(page)).toHaveCount(Math.min(2 * PAGE_SIZE, trips.length));
+  // Focus lands on the first new card, so the next Tab carries on from there.
+  await expect(cards(page).nth(PAGE_SIZE).getByRole("heading")).toBeFocused();
+  while (await more.isVisible()) await more.click();
+  await expect(cards(page)).toHaveCount(trips.length);
+  await expect(page.getByText(`Showing ${trips.length} of ${trips.length}`)).toBeVisible();
+
+  // A new filter starts again from the first batch.
+  await page.getByRole("button", { name: "Get outside" }).click();
+  await expect(cards(page)).toHaveCount(
+    Math.min(PAGE_SIZE, Number(tripCount("?mood=outside").split(" ")[0])),
+  );
+});
+
+test("short lists don't offer See more", async ({ page }) => {
+  await page.goto("/trips?country=NG");
+  await expect(cards(page)).toHaveCount(2);
+  await expect(page.getByRole("button", { name: "See more" })).toHaveCount(0);
+  await expect(page.getByText(/^Showing/)).toHaveCount(0);
 });
