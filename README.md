@@ -11,6 +11,7 @@ payment is ever taken. The photos are openly licensed stand-ins, credited at `/p
 npm install
 npm run dev      # http://localhost:5173
 npm test         # booking, date, filter and form logic
+npm run test:e2e # journeys in a real browser, on a wide screen and a phone
 npm run build    # type check, then build to dist/
 ```
 
@@ -40,6 +41,17 @@ TypeScript, React and Vite, with CSS Modules. React is the only runtime dependen
 
 The case study is a plain page in `public/case-study/`. The app doesn’t link to it, so usability
 test participants don’t come across it.
+
+## Tests
+
+- `src/domain/domain.test.ts`: prices, dates, refunds, filters and form rules, with Node's test runner.
+- `tests/e2e/`: Playwright runs the production build on a wide screen and a phone. It covers
+  booking, validation, payment answers (`?payment=`), addresses and Back, responsive layout, and
+  axe accessibility checks on every screen. The date is fixed at 6 December 2026, so refunds and
+  countdowns don’t change as time passes. The first run needs `npx playwright install chromium`.
+
+Tests find things by role, label and visible text, as people do, so a restyle doesn’t break them
+but a changed experience does.
 
 ## Common changes
 
