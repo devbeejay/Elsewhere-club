@@ -14,7 +14,15 @@ import {
 
 test.beforeEach(async ({ page }) => freezeToday(page));
 
-const pages = ["/", "/trips", "/trips/the-long-table", "/account", "/photo-credits", "/nowhere"];
+const pages = [
+  "/",
+  "/trips",
+  "/trips/the-long-table",
+  "/trips/dinner-in-six-stops",
+  "/account",
+  "/photo-credits",
+  "/nowhere",
+];
 
 for (const path of pages) {
   test(`${path} has no accessibility violations`, async ({ page }) => {

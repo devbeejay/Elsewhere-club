@@ -575,31 +575,44 @@
     0 0 0 0.375rem var(--route);
 }
 
-/* Where scroll-driven animation is supported, the route draws itself as the section comes in. */
+/*
+ * Where scroll-driven animation is supported, the route draws itself as the list comes in, and is
+ * whole by the time all three steps are on screen. Each segment is uncovered from the left rather
+ * than dashed: a dash pattern on a stretched line breaks into pieces in some browsers.
+ */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .route {
       view-timeline-name: --how;
     }
 
-    .route path {
-      animation: draw-bend linear both;
+    .route svg {
+      animation: uncover linear both;
       animation-timeline: --how;
-      stroke-dasharray: 1;
     }
 
-    .route li:nth-child(1) path {
-      animation-range: entry 40% cover 35%;
+    .route li:nth-child(1) svg {
+      animation-range: entry 0% entry 45%;
     }
 
-    .route li:nth-child(2) path {
-      animation-range: cover 35% cover 50%;
+    .route li:nth-child(2) svg {
+      animation-range: entry 45% entry 85%;
     }
 
     .route li:last-child .stop {
       animation: arrive linear both;
-      animation-range: cover 48% cover 54%;
+      animation-range: entry 85% entry 100%;
       animation-timeline: --how;
+    }
+
+    @keyframes uncover {
+      from {
+        clip-path: inset(-0.5rem 100% -0.5rem 0);
+      }
+
+      to {
+        clip-path: inset(-0.5rem 0 -0.5rem 0);
+      }
     }
   }
 }

@@ -85,7 +85,7 @@ test("each page moves focus to its heading and names the tab", async ({ page }) 
 });
 
 test("unknown addresses, and trips without a page, show not found", async ({ page }) => {
-  for (const path of ["/nowhere", "/trips/dinner-in-six-stops", "/trips/the-long-table/extra"]) {
+  for (const path of ["/nowhere", "/trips/hut-to-hut", "/trips/the-long-table/extra"]) {
     await page.goto(path);
     await expect(heading(page)).toHaveText("This isn’t the elsewhere you wanted");
   }
