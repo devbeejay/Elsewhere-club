@@ -1,6 +1,6 @@
 /*
  * Small pictures keep to a straight line. The route leaves that line for one big picture, which
- * breaks out of the dark block too.
+ * breaks out of the dark block too, and ends at that trip's name.
  */
 .hero {
   --line: 2px;
@@ -35,18 +35,44 @@
 
 .row {
   position: relative;
-  display: grid;
   width: calc(100% - var(--gutter) - var(--tail));
   margin: var(--space-8) 0 2.5rem var(--gutter);
-  padding-bottom: var(--space-4);
+  padding-bottom: var(--space-3);
+}
+
+.row ul {
+  display: grid;
+  padding: 0;
   gap: var(--space-2);
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+}
+
+.row li > * {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  text-decoration: none;
+}
+
+/* Trips without a page yet show their picture but don't link anywhere. */
+.soon {
+  margin-top: calc(-1 * var(--space-2));
+  color: var(--text-on-dark-muted);
+  font-weight: 400;
 }
 
 .row img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+}
+
+.row a:hover .small {
+  text-decoration: underline;
+  text-decoration-color: var(--route);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25rem;
 }
 
 /* The straight part of the route, from the edge of the screen. */
@@ -82,6 +108,7 @@
 }
 
 .elsewhere img {
+  display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
@@ -90,7 +117,7 @@
 /* Where the route arrives. */
 .elsewhere::before {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   top: -0.5rem;
   right: calc(var(--tail) - 2rem - 0.5rem);
   width: 1rem;
@@ -103,19 +130,37 @@
   translate: 3px -3px;
 }
 
+/* A label pinned to the bottom of the picture, half on it and half on the page. */
 .elsewhere figcaption {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
+  width: fit-content;
+  max-width: calc(100% - var(--gutter));
+  margin-top: calc(-1 * var(--space-8));
+  padding: var(--space-3) var(--space-6);
   column-gap: var(--space-3);
+  background: var(--surface-raised);
+  box-shadow: 0 8px 24px rgb(14 39 54 / 12%);
 }
 
 .elsewhere a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
   color: var(--text);
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration-color: var(--route);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25rem;
+}
+
+.elsewhere a::after {
+  /* The whole label is the target, so it's easy to hit on a phone. */
+  position: absolute;
+  inset: 0;
+  content: "";
 }
 
 @media (min-width: 48rem) {
@@ -123,7 +168,7 @@
     aspect-ratio: 2 / 1;
   }
 
-  .row {
+  .row ul {
     gap: var(--space-4);
   }
 }
@@ -132,10 +177,14 @@
   .hero {
     --tail: 3rem;
     --drop: 4.5rem;
+    /* The label's height. Half of it hangs below the picture. */
+    --tag: 4.5rem;
+    /* Room between the route and the bottom of the dark block. */
+    --clear: 2.5rem;
 
     display: grid;
     padding-top: var(--space-6);
-    background-size: 100% calc(100% - var(--drop) - 2.75rem);
+    background-size: 100% calc(100% - var(--tag) / 2 - var(--drop));
     grid-template-columns:
       minmax(var(--gutter), 1fr) minmax(0, 39rem) var(--tail) minmax(0, 27rem)
       minmax(var(--gutter), 1fr);
@@ -163,16 +212,15 @@
   .row {
     width: 100%;
     /* Clear of the light area, which starts below the dark block. */
-    margin: 0 0 calc(var(--drop) + 2.75rem + 3.5rem);
-    padding-bottom: 1.25rem;
+    margin: 0 0 calc(var(--tag) / 2 + var(--drop) + var(--clear));
+    padding-bottom: var(--space-4);
     grid-area: 2 / 2;
   }
 
+  /* Down from the usual line to the label: the detour. */
   .leave {
-    top: auto;
-    bottom: calc(var(--line) / 2);
     width: var(--tail);
-    height: 9rem;
+    height: calc(var(--drop) + var(--clear));
   }
 
   .elsewhere {
@@ -189,12 +237,21 @@
     aspect-ratio: auto;
   }
 
+  .elsewhere figcaption {
+    height: var(--tag);
+    align-items: center;
+    margin-top: calc(var(--tag) / -2);
+    padding-left: var(--space-8);
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+
   .elsewhere::before {
     top: auto;
     right: auto;
-    /* Level with the top of the bend: caption, drop, block padding, then the bend itself. */
-    bottom: calc(2.75rem + var(--drop) + 3.5rem + 9rem);
+    bottom: calc(var(--tag) / 2);
     left: 0;
+    border-color: var(--surface-page);
     translate: -50% 50%;
   }
 }

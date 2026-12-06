@@ -1,5 +1,4 @@
 import { SUPPORT_EMAIL } from "../data/contact.ts";
-import type { PhotoId } from "../data/photos.ts";
 import { findTrip } from "../data/trips.ts";
 import { priceText } from "../domain/booking.ts";
 import { departureDates } from "../domain/dates.ts";
@@ -16,7 +15,9 @@ import { useStore } from "../state/store.tsx";
 import styles from "./Landing.module.css";
 
 /** The ordinary row. The route line passes under these, then leaves for the big picture. */
-const row: PhotoId[] = ["sauna", "drums", "boats", "naples"];
+const row = ["sauna", "drums", "boats", "naples"]
+  .map((id) => findTrip(id))
+  .filter((trip) => trip !== undefined);
 
 const steps = [
   {
@@ -96,14 +97,46 @@ export function Landing() {
           <ButtonLink to="/trips">Discover trips</ButtonLink>
         </div>
 
-        <div aria-hidden="true" className={styles.row}>
-          {row.map((id) => (
-            <Photo key={id} id={id} decorative priority sizes="(min-width: 64rem) 9rem, 25vw" />
-          ))}
-          <svg className={styles.leave} viewBox="0 0 100 100" preserveAspectRatio="none">
+        <div className={`${styles.row} on-dark`}>
+          <ul aria-label="More trips">
+            {row.map((trip) => {
+              const picture = (
+                <>
+                  <Photo
+                    id={trip.photo}
+                    decorative
+                    priority
+                    sizes="(min-width: 64rem) 9rem, 25vw"
+                  />
+                  <span className="small">
+                    {trip.place.split(",")[0]}
+                    <span className="visually-hidden">: {trip.title}</span>
+                  </span>
+                </>
+              );
+              return (
+                <li key={trip.id}>
+                  {trip.details ? (
+                    <Link to={`/trips/${trip.slug}`}>{picture}</Link>
+                  ) : (
+                    <div>
+                      {picture}
+                      <span className={`small ${styles.soon}`}>Dates soon</span>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+          <svg
+            aria-hidden="true"
+            className={styles.leave}
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+          >
             <path
               pathLength={1}
-              d={isWide ? "M0 100C75 100 25 0 100 0" : "M0 0C60 0 100 40 100 100"}
+              d={isWide ? "M0 0C75 0 25 100 100 100" : "M0 0C60 0 100 40 100 100"}
             />
           </svg>
         </div>
@@ -111,9 +144,9 @@ export function Landing() {
         {highlight && (
           <figure className={styles.elsewhere}>
             <Photo id={highlight.photo} priority sizes="(min-width: 64rem) 45vw, 100vw" />
-            <figcaption className="small">
+            <figcaption>
               <Link to={`/trips/${highlight.slug}`}>{highlight.title}</Link>
-              <span className="muted">
+              <span className="small muted">
                 {highlight.place}. {priceText(highlight.priceFrom)}
               </span>
             </figcaption>
