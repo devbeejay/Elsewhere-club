@@ -7,7 +7,7 @@
       "destination": "/case-study/index.html"
     },
     {
-      "source": "/((?!assets/|fonts/|images/|photos/).*)",
+      "source": "/((?!assets/|fonts/|images/|photos/|places/).*)",
       "destination": "/index.html"
     }
   ],
@@ -35,6 +35,15 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/places/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
         }
       ]
     },

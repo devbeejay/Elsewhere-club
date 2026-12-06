@@ -126,7 +126,12 @@ export function Landing() {
               // Trips without a page yet open the list at that trip, where it says when dates open.
               const to = trip.details
                 ? `/trips/${trip.slug}`
-                : filtersToPath({ ...noFilters, place });
+                : filtersToPath({
+                    ...noFilters,
+                    country: trip.location.country,
+                    region: trip.location.regions[0] ?? "",
+                    city: trip.location.cities[0] ?? "",
+                  });
               return (
                 <li key={trip.id}>
                   <Link to={to}>

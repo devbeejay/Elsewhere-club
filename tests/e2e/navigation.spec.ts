@@ -94,7 +94,7 @@ test("the landing hero links each picture to its trip, or to the list when dates
   await expect(page).toHaveTitle("Hot, cold, repeat | Elsewhere Club");
   await page.goBack();
   await more.getByRole("link", { name: /^Drum in Dakar\b.*Learn the beat$/ }).click();
-  await expect(page).toHaveURL(/\/trips\?place=Dakar/);
+  await expect(page).toHaveURL("/trips?country=SN&region=Dakar&city=Dakar");
   await expect(page.getByRole("heading", { name: "Learn the beat" })).toBeVisible();
   await page.goBack();
   await page.getByRole("link", { name: "Clay and salt" }).click();

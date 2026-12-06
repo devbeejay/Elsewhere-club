@@ -36,6 +36,26 @@ export function PhotoCredits() {
             );
           })}
         </ul>
+        <h2 className="h3">Place names</h2>
+        <p>
+          The country, region and city lists come from the{" "}
+          <a
+            href="https://github.com/dr5hn/countries-states-cities-database"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Countries States Cities Database
+          </a>{" "}
+          by Darshan Gada, under the{" "}
+          <a
+            href="https://opendatacommons.org/licenses/odbl/1-0/"
+            target="_blank"
+            rel="license noopener noreferrer"
+          >
+            Open Database Licence
+          </a>
+          .
+        </p>
       </div>
     </Shell>
   );

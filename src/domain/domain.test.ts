@@ -4,7 +4,19 @@ import { findTrip, trips } from "../data/trips.ts";
 import type { BookableTrip } from "../data/types.ts";
 import { findDeparture, getQuote, startDraft, withDeparture, withParty } from "./booking.ts";
 import { countdown, departureDates, refundAmount } from "./dates.ts";
-import { filterTrips, filtersToPath, mostLimiting, noFilters, parseFilters } from "./search.ts";
+import { readFileSync } from "node:fs";
+import { countries } from "../data/countries.ts";
+import {
+  chipKeys,
+  choosePlace,
+  filterTrips,
+  filtersToPath,
+  mostLimiting,
+  noFilters,
+  noTripsInPlace,
+  parseFilters,
+  withoutFilter,
+} from "./search.ts";
 import { emptyContact, noPrivateAnswers, validateDetails } from "./traveller.ts";
 
 const bookable = (id: string) => {
@@ -82,10 +94,64 @@ test("a new trip starts fresh and ignores a party it doesn't suit", () => {
 
 test("filters combine, ignore accents and suggest what to remove", () => {
   assert.equal(filterTrips(trips, { ...noFilters, mood: "make" }).length, 3);
-  assert.equal(filterTrips(trips, { ...noFilters, place: "alentéjo " }).length, 1);
   const none = { ...noFilters, mood: "make" as const, price: "600" };
   assert.equal(filterTrips(trips, none).length, 0);
   assert.deepEqual(mostLimiting(trips, none), { key: "price", count: 3 });
+});
+
+test("places narrow from country to region to city", () => {
+  const portugal = { ...noFilters, country: "PT" };
+  assert.equal(filterTrips(trips, portugal).length, 1);
+  assert.equal(filterTrips(trips, { ...portugal, region: "Évora" }).length, 1);
+  assert.equal(filterTrips(trips, { ...portugal, region: "Évora", city: "Évora" }).length, 1);
+  assert.equal(filterTrips(trips, { ...portugal, region: "Lisbon" }).length, 0);
+  assert.equal(filterTrips(trips, { ...noFilters, country: "IT", region: "Campania" }).length, 1);
+});
+
+test("a place clears the places inside it, and only the narrowest gets a chip", () => {
+  const evora = {
+    ...noFilters,
+    country: "PT",
+    region: "Évora",
+    city: "Évora",
+    mood: "eat" as const,
+  };
+  assert.deepEqual(withoutFilter(evora, "country"), { ...noFilters, mood: "eat" });
+  assert.deepEqual(withoutFilter(evora, "city"), { ...evora, city: "" });
+  assert.deepEqual(choosePlace(evora, "country", "FI"), {
+    ...noFilters,
+    mood: "eat",
+    country: "FI",
+  });
+  assert.deepEqual(chipKeys(evora), ["city"]);
+});
+
+test("a place with no trips says so, and suggests stepping out of it", () => {
+  const paris = { ...noFilters, country: "FR", region: "Paris" };
+  assert.ok(noTripsInPlace(trips, paris));
+  assert.ok(!noTripsInPlace(trips, { ...noFilters, country: "PT", mood: "night" }));
+  assert.deepEqual(mostLimiting(trips, paris), { key: "country", count: trips.length });
+});
+
+test("every trip's place is in the place lists, so the dropdowns can find it", () => {
+  for (const { id, location } of trips) {
+    assert.ok(
+      countries.some((country) => country.code === location.country),
+      id,
+    );
+    const url = new URL(`../../public/places/${location.country}.json`, import.meta.url);
+    const regions: { name: string; cities: string[] }[] = JSON.parse(readFileSync(url, "utf8"));
+    for (const name of location.regions)
+      assert.ok(
+        regions.some((region) => region.name === name),
+        `${id} ${name}`,
+      );
+    for (const city of location.cities)
+      assert.ok(
+        regions.some((r) => location.regions.includes(r.name) && r.cities.includes(city)),
+        `${id} ${city}`,
+      );
+  }
 });
 
 test("filters survive the address bar, and unknown values are dropped", () => {
@@ -95,6 +161,10 @@ test("filters survive the address bar, and unknown values are dropped", () => {
     filters,
   );
   assert.deepEqual(parseFilters(trips, "?mood=nope&price=1"), noFilters);
+  const place = { ...noFilters, country: "SN", region: "Dakar", city: "Dakar" };
+  assert.deepEqual(parseFilters(trips, new URL(filtersToPath(place), "http://x").search), place);
+  assert.deepEqual(parseFilters(trips, "?country=XX&region=Dakar&city=Dakar"), noFilters);
+  assert.deepEqual(parseFilters(trips, "?country=SN&city=Dakar"), { ...noFilters, country: "SN" });
 });
 
 test("details are only required when they apply", () => {

@@ -1,10 +1,14 @@
+import { countries } from "../data/countries.ts";
 import type { Mood, Pace, Party, Trip } from "../data/types.ts";
 import { monthName } from "./dates.ts";
 
 /** Every filter lives in the address, so results can be shared, refreshed and returned to. */
 export interface Filters {
   mood: Mood | "";
-  place: string;
+  /** ISO code. Region and city are names from public/places, and each needs the one above it. */
+  country: string;
+  region: string;
+  city: string;
   who: Party | "";
   when: string;
   length: "short" | "mid" | "long" | "";
@@ -13,11 +17,18 @@ export interface Filters {
 }
 
 export type FilterKey = keyof Filters;
-export type SelectKey = Exclude<FilterKey, "mood" | "place">;
+export type PlaceKey = "country" | "region" | "city";
+export type SelectKey = Exclude<FilterKey, "mood" | PlaceKey>;
+
+/** Broadest first. Clearing one clears the ones below it. */
+export const placeKeys: PlaceKey[] = ["country", "region", "city"];
+const isPlaceKey = (key: FilterKey): key is PlaceKey => placeKeys.includes(key as PlaceKey);
 
 export const noFilters: Filters = {
   mood: "",
-  place: "",
+  country: "",
+  region: "",
+  city: "",
   who: "",
   when: "",
   length: "",
@@ -92,6 +103,18 @@ export function selectFilters(trips: Trip[]): SelectFilter[] {
   ];
 }
 
+export const countryName = (code: string) =>
+  countries.find((country) => country.code === code)?.name ?? "";
+
+/** Countries with trips come first in the dropdown, so the list starts with real choices. */
+export function countryGroups(trips: Trip[]) {
+  const codes = new Set(trips.map((trip) => trip.location.country));
+  return {
+    withTrips: countries.filter((country) => codes.has(country.code)),
+    others: countries.filter((country) => !codes.has(country.code)),
+  };
+}
+
 const plain = (text: string) =>
   text
     .normalize("NFD")
@@ -101,7 +124,9 @@ const plain = (text: string) =>
 
 const tests: { [K in FilterKey]: (trip: Trip, value: string) => boolean } = {
   mood: (trip, value) => trip.moods.includes(value as Mood),
-  place: (trip, value) => plain(`${trip.place} ${trip.title}`).includes(plain(value)),
+  country: (trip, value) => trip.location.country === value,
+  region: (trip, value) => trip.location.regions.some((name) => plain(name) === plain(value)),
+  city: (trip, value) => trip.location.cities.some((name) => plain(name) === plain(value)),
   who: (trip, value) => trip.suits.includes(value as Party),
   when: (trip, value) => trip.months.includes(Number(value)),
   length: (trip, value) =>
@@ -123,34 +148,79 @@ export const filterTrips = (trips: Trip[], filters: Filters) => {
   return trips.filter((trip) => active.every((key) => tests[key](trip, filters[key])));
 };
 
+/** Clears one filter. A place takes the narrower places inside it with it. */
+export function withoutFilter(filters: Filters, key: FilterKey): Filters {
+  if (!isPlaceKey(key)) return { ...filters, [key]: "" };
+  const below = placeKeys.slice(placeKeys.indexOf(key));
+  return { ...filters, ...Object.fromEntries(below.map((name) => [name, ""])) };
+}
+
+/** Picking a place starts afresh below it: a new country has its own regions. */
+export const choosePlace = (filters: Filters, key: PlaceKey, value: string): Filters => ({
+  ...withoutFilter(filters, key),
+  [key]: value,
+});
+
+/** The narrowest place chosen, which is the one worth naming. */
+export function deepestPlace(filters: Filters): PlaceKey | null {
+  return [...placeKeys].reverse().find((key) => filters[key]) ?? null;
+}
+
+/** Filters to show as removable chips. Only the narrowest place gets one, so removing it steps out. */
+export const chipKeys = (filters: Filters) =>
+  activeKeys(filters).filter(
+    (key) => key !== "mood" && (!isPlaceKey(key) || key === deepestPlace(filters)),
+  );
+
+/** True when nothing at all is in the chosen place, whatever the other filters say. */
+export const noTripsInPlace = (trips: Trip[], filters: Filters) =>
+  deepestPlace(filters) !== null &&
+  filterTrips(trips, {
+    ...noFilters,
+    country: filters.country,
+    region: filters.region,
+    city: filters.city,
+  }).length === 0;
+
 /** With no results, the one filter whose removal shows the most trips. */
 export function mostLimiting(trips: Trip[], filters: Filters) {
   const ranked = activeKeys(filters)
-    .map((key) => ({ key, count: filterTrips(trips, { ...filters, [key]: "" }).length }))
+    .map((key) => ({ key, count: filterTrips(trips, withoutFilter(filters, key)).length }))
     .sort((a, b) => b.count - a.count);
   return ranked[0]?.count ? ranked[0] : null;
 }
 
 export function filterLabel(trips: Trip[], filters: Filters, key: FilterKey) {
   if (key === "mood") return moodOptions.find((mood) => mood.id === filters.mood)?.label ?? "";
-  if (key === "place") return `“${filters.place.trim()}”`;
+  if (key === "country") return countryName(filters.country);
+  if (key === "region" || key === "city") return filters[key];
   const option = selectFilters(trips)
     .find((filter) => filter.key === key)
     ?.options.find((item) => item.value === filters[key]);
   return option?.chip ?? option?.label ?? "";
 }
 
-/** Ignores values we don't offer, so an edited address can't break the page. */
+/**
+ * Ignores values we don't offer, so an edited address can't break the page. Region and city
+ * names are only checked once their list loads, so here they just need a place above them.
+ */
 export function parseFilters(trips: Trip[], search: string): Filters {
   const params = new URLSearchParams(search);
-  const allowed: Record<string, string[]> = { mood: moodOptions.map((mood) => mood.id) };
+  const allowed: Record<string, string[]> = {
+    mood: moodOptions.map((mood) => mood.id),
+    country: countries.map((country) => country.code),
+  };
   for (const filter of selectFilters(trips))
     allowed[filter.key] = filter.options.map((o) => o.value);
-  const entries = keys.map((key) => {
-    const value = params.get(key) ?? "";
-    return [key, key === "place" || allowed[key]?.includes(value) ? value : ""];
-  });
-  return Object.fromEntries(entries) as Filters;
+  const filters = { ...noFilters };
+  for (const key of keys) {
+    const value = (params.get(key) ?? "").trim();
+    if (key === "region" || key === "city") filters[key] = value.slice(0, 100);
+    else if (allowed[key]?.includes(value)) (filters as Record<string, string>)[key] = value;
+  }
+  if (!filters.country) filters.region = "";
+  if (!filters.region) filters.city = "";
+  return filters;
 }
 
 export function filtersToPath(filters: Filters) {
