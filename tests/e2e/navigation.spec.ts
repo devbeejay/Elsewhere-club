@@ -84,6 +84,18 @@ test("each page moves focus to its heading and names the tab", async ({ page }) 
   await expect(page).toHaveTitle("The long table | Elsewhere Club");
 });
 
+test("the landing hero links its pictures to trips that have a page", async ({ page }) => {
+  await page.goto("/");
+  const more = page.getByRole("list", { name: "More trips" });
+  await expect(more.getByRole("link")).toHaveCount(2);
+  await expect(more.getByRole("listitem").filter({ hasText: "Dakar" })).toContainText("Dates soon");
+  await more.getByRole("link", { name: /^Tampere\b.*Hot, cold, repeat$/ }).click();
+  await expect(page).toHaveTitle("Hot, cold, repeat | Elsewhere Club");
+  await page.goBack();
+  await page.getByRole("link", { name: "Clay and salt" }).click();
+  await expect(page).toHaveTitle("Clay and salt | Elsewhere Club");
+});
+
 test("unknown addresses, and trips without a page, show not found", async ({ page }) => {
   for (const path of ["/nowhere", "/trips/hut-to-hut", "/trips/the-long-table/extra"]) {
     await page.goto(path);
