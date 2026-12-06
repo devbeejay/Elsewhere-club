@@ -154,10 +154,7 @@ export function Landing() {
               <li key={step.title}>
                 {index < 2 && (
                   <svg aria-hidden="true" viewBox="0 0 100 80" preserveAspectRatio="none">
-                    <path
-                      d={index === 0 ? "M0 8H100" : "M0 8H50C78 8 72 72 100 72"}
-                      pathLength={1}
-                    />
+                    <path d={index === 0 ? "M0 8H100" : "M0 8H50C78 8 72 72 100 72"} />
                   </svg>
                 )}
                 <span aria-hidden="true" className={styles.stop} />
