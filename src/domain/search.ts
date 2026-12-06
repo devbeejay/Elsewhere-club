@@ -16,6 +16,9 @@ export interface Filters {
   pace: Pace | "";
 }
 
+/** How many cards Discover shows at first, and how many more each “See more” adds. */
+export const PAGE_SIZE = 10;
+
 export type FilterKey = keyof Filters;
 export type PlaceKey = "country" | "region" | "city";
 export type SelectKey = Exclude<FilterKey, "mood" | PlaceKey>;
