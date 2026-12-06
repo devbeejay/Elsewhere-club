@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { SUPPORT_EMAIL } from "../data/contact.ts";
 import { countdown, refundAmount } from "../domain/dates.ts";
 import { callName, isInternationalPhone, PHONE_ERROR } from "../domain/traveller.ts";
 import { Button } from "../components/Button.tsx";
@@ -14,8 +15,7 @@ import { toggleItem, useStore, type Booking } from "../state/store.tsx";
 import { AccountLayout } from "./Account.tsx";
 import styles from "./Account.module.css";
 
-const SUPPORT = "help@elsewhere.example";
-const SupportLink = () => <a href={`mailto:${SUPPORT}`}>{SUPPORT}</a>;
+const SupportLink = () => <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>;
 
 type Props = NonNullable<ReturnType<typeof describeBooking>>;
 

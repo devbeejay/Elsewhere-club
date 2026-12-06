@@ -72,3 +72,28 @@ test("the who filter carries into booking", async ({ page }) => {
   await page.getByRole("button", { name: "Continue" }).click();
   await expect(page.getByRole("radio", { name: "Two of us" })).toBeChecked();
 });
+
+test("questions: the first answer shows, each opens by keyboard, and help is one click away", async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto("/");
+  const faq = page
+    .getByRole("region", { name: "Before you ask" })
+    .or(page.locator("section", { has: page.getByRole("heading", { name: "Before you ask" }) }));
+  await expect(faq.getByText(/Most of our trips welcome solo travellers/)).toBeVisible();
+  const refunds = faq.getByText(/full refund up to 30 days before the trip/);
+  await expect(refunds).toBeHidden();
+
+  const question = faq.locator("summary", { hasText: "What if my plans change?" });
+  if (isMobile) await question.tap();
+  else {
+    await question.focus();
+    await page.keyboard.press("Enter");
+  }
+  await expect(refunds).toBeVisible();
+  await expect(faq.getByRole("link", { name: "help@elsewhere.example" })).toHaveAttribute(
+    "href",
+    "mailto:help@elsewhere.example",
+  );
+});

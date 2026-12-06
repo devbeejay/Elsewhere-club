@@ -1,9 +1,11 @@
+import { SUPPORT_EMAIL } from "../data/contact.ts";
 import type { PhotoId } from "../data/photos.ts";
 import { findTrip } from "../data/trips.ts";
 import { priceText } from "../domain/booking.ts";
 import { filtersToPath, moodOptions, noFilters } from "../domain/search.ts";
 import { ButtonLink } from "../components/Button.tsx";
 import { FeatureBand } from "../components/FeatureBand.tsx";
+import { Icon } from "../components/Icon.tsx";
 import { Photo } from "../components/Photo.tsx";
 import { Footer, Shell } from "../components/Shell.tsx";
 import { Timeline } from "../components/Timeline.tsx";
@@ -165,12 +167,25 @@ export function Landing() {
         )}
       </section>
 
-      <section className={`container ${styles.section} ${styles.last}`}>
-        <h2 className="h2">Before you ask</h2>
+      <section className={`container ${styles.section} ${styles.last} ${styles.faq}`}>
+        <div className={styles.faqIntro}>
+          <h2 className="h2">Before you ask</h2>
+          <p className="muted">The short answers. Each trip page has the details for that trip.</p>
+          <p>
+            Still wondering? Email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
+          </p>
+        </div>
         <div className={styles.questions}>
-          {questions.map((item) => (
-            <details key={item.question}>
-              <summary>{item.question}</summary>
+          {questions.map((item, index) => (
+            // The first starts open, so it's clear there are real answers inside.
+            <details key={item.question} open={index === 0}>
+              <summary>
+                <span>{item.question}</span>
+                <span aria-hidden="true" className={styles.toggle}>
+                  <Icon name="plus" size={20} stroke={2} className={styles.whenClosed} />
+                  <Icon name="minus" size={20} stroke={2} className={styles.whenOpen} />
+                </span>
+              </summary>
               <p>{item.answer}</p>
             </details>
           ))}
