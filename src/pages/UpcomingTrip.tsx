@@ -66,8 +66,8 @@ export function UpcomingTrip({ booking, trip, dates, quote }: Props) {
         <section>
           <h2 className="h3">Your host, {host}</h2>
           <p>
-            You’ll get a direct number for {host} by {dates.halfRefundBy}. Until then, the Elsewhere
-            team can help at <SupportLink />.
+            You’ll get a direct number for {host} by {dates.halfRefundBy}. Until then, the{" "}
+            <span className="brand">Elsewhere Club</span> team can help at <SupportLink />.
           </p>
         </section>
       </div>

@@ -1,3 +1,4 @@
+import { BRAND, TAGLINE } from "../data/brand.ts";
 import { SUPPORT_EMAIL } from "../data/contact.ts";
 import type { PhotoId } from "../data/photos.ts";
 import { findTrip, trips } from "../data/trips.ts";
@@ -83,7 +84,7 @@ const questions = [
 ];
 
 export function Landing() {
-  usePage("Elsewhere Club");
+  usePage(BRAND);
   const isWide = useIsWide();
   const highlight = findTrip("clay");
   const featured = findTrip("table");
@@ -104,7 +105,7 @@ export function Landing() {
     >
       <section className={styles.hero}>
         <div className={`${styles.pitch} on-dark`}>
-          <h1 className="display">There’s more beyond the ordinary.</h1>
+          <h1 className="display">{TAGLINE}</h1>
           <p className="lead">
             Bake bread in Portugal, throw a pot in Greece or swim in a Finnish lake, with a small
             group and a host who knows the place.

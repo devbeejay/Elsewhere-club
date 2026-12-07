@@ -41,6 +41,8 @@
   font-size: var(--size-title);
   font-weight: 700;
   line-height: 2.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   text-decoration: none;
 }
 
@@ -86,7 +88,21 @@
   padding-block: var(--space-12);
 }
 
-.footerRow p:last-child {
+.signOff {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: var(--size-small);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--route);
+}
+
+.footerRow > p:last-child {
   color: var(--text-on-dark-muted);
 }
 

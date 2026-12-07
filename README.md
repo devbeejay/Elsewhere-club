@@ -1,10 +1,13 @@
-# Elsewhere Club
+# ELSEWHERE CLUB
+
+_There’s more beyond the ordinary._
 
 [Live site](https://elsewhere-club-ten.vercel.app) ·
 [Case study](https://elsewhere-club-ten.vercel.app/case-study)
 
-The Elsewhere Club design as a working web app: landing page, discovery, three trip pages, a
-three-step booking and an account area. All trips, prices and people are sample content, and no
+ELSEWHERE CLUB is a boutique travel and experience company that curates unique travel
+experiences. This repo is its design as a working web app: landing page, discovery, three trip
+pages, a three-step booking and an account area. All trips, prices and people are sample content, and no
 payment is ever taken. The photos are openly licensed stand-ins, credited at `/photo-credits`.
 
 ```bash

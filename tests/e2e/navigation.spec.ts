@@ -79,10 +79,10 @@ test("each page moves focus to its heading and names the tab", async ({ page }) 
   await page.goto("/");
   await page.getByRole("link", { name: "Discover trips" }).first().click();
   await expect(heading(page)).toBeFocused();
-  await expect(page).toHaveTitle("Discover trips | Elsewhere Club");
+  await expect(page).toHaveTitle("Discover trips | ELSEWHERE CLUB");
   await page.getByRole("link", { name: "The long table" }).click();
   await expect(heading(page)).toBeFocused();
-  await expect(page).toHaveTitle("The long table | Elsewhere Club");
+  await expect(page).toHaveTitle("The long table | ELSEWHERE CLUB");
 });
 
 test("the landing hero links each picture to its trip, or to the list when dates aren't out", async ({
@@ -92,14 +92,14 @@ test("the landing hero links each picture to its trip, or to the list when dates
   const more = page.getByRole("list", { name: "More trips" });
   await expect(more.getByRole("link")).toHaveCount(4);
   await more.getByRole("link", { name: /^Sweat in Tampere\b.*Hot, cold, repeat$/ }).click();
-  await expect(page).toHaveTitle("Hot, cold, repeat | Elsewhere Club");
+  await expect(page).toHaveTitle("Hot, cold, repeat | ELSEWHERE CLUB");
   await page.goBack();
   await more.getByRole("link", { name: /^Drum in Dakar\b.*Learn the beat$/ }).click();
   await expect(page).toHaveURL("/trips?country=SN&region=Dakar&city=Dakar");
   await expect(page.getByRole("heading", { name: "Learn the beat" })).toBeVisible();
   await page.goBack();
   await page.getByRole("link", { name: "Clay and salt" }).click();
-  await expect(page).toHaveTitle("Clay and salt | Elsewhere Club");
+  await expect(page).toHaveTitle("Clay and salt | ELSEWHERE CLUB");
 });
 
 test("unknown addresses, and trips without a page, show not found", async ({ page }) => {

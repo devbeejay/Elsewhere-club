@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Elsewhere Club case study by Olatunji Abolaji</title>
+<title>ELSEWHERE CLUB case study by Olatunji Abolaji</title>
 <meta name="description" content="How a travel brief became a working site where you choose trips by feeling, with the decisions, audit and open questions.">
 <meta name="author" content="Olatunji Abolaji">
 <meta name="theme-color" content="#173B50">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Elsewhere Club, a case study">
+<meta property="og:title" content="ELSEWHERE CLUB, a case study">
 <meta property="og:description" content="How a travel brief became a working site where you choose trips by feeling, with the decisions, audit and open questions.">
 <meta property="og:url" content="https://elsewhere-club-ten.vercel.app/case-study">
 <meta property="og:image" content="https://elsewhere-club-ten.vercel.app/case-study/img/share.jpg">
-<meta property="og:image:alt" content="The Elsewhere Club home page, with the headline There’s more beyond the ordinary">
+<meta property="og:image:alt" content="The ELSEWHERE CLUB home page, with the headline There’s more beyond the ordinary.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -59,6 +59,9 @@ strong { font-weight: 600; }
 .top a { color: inherit; }
 .kicker { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.5rem; color: var(--sand); font-size: .9375rem; font-weight: 600; letter-spacing: .02em; }
 .kicker::before { content: ""; width: 2.5rem; height: 2px; border-radius: 1px; background: var(--orange); }
+.brand { text-transform: uppercase; letter-spacing: .04em; }
+.top h1.brand { letter-spacing: -.01em; }
+.tagline { margin-top: 1.25rem; color: var(--orange); font-family: var(--display); font-size: clamp(1.375rem, 3vw, 2rem); font-weight: 600; line-height: 1.2; }
 .lede { max-width: 38rem; margin-top: 1.75rem; color: rgb(248 245 239 / 86%); font-size: clamp(1.125rem, 2vw, 1.4375rem); line-height: 1.5; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; }
 .btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 3.125rem; padding: .75rem 1.5rem; border-radius: 999px; background: var(--orange); color: var(--ocean-deep); font-weight: 600; text-decoration: none; }
@@ -204,7 +207,8 @@ td:first-child { font-weight: 600; }
 <header class="top">
   <div class="wrap">
     <p class="kicker">Case study · Product design</p>
-    <h1>Elsewhere Club</h1>
+    <h1 class="brand">Elsewhere Club</h1>
+    <p class="tagline">There’s more beyond the ordinary.</p>
     <p class="lede">A travel site where you choose by the kind of days you want, then book a seat with people you haven’t met yet.</p>
     <div class="actions">
       <a class="btn" href="/">Try the live site</a>
@@ -219,13 +223,13 @@ td:first-child { font-weight: 600; }
       <div><dt>Built with</dt><dd>React and TypeScript, with Claude as AI assistant</dd></div>
     </dl>
     <ul class="stats" aria-label="At a glance">
-      <li><b>40</b> sample trips</li>
-      <li><b>38</b> countries</li>
+      <li><b>114</b> sample trips</li>
+      <li><b>112</b> countries</li>
       <li><b>30</b> audit fixes</li>
       <li><b>0</b> accessibility violations</li>
     </ul>
     <svg class="hroute" viewBox="0 0 1200 72" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 12 H880 C960 12 980 60 1060 60 H1200"/></svg>
-    <img class="shot" src="/case-study/img/hero.webp" width="1800" height="1063" alt="The Elsewhere Club home page. Four small travel photos hang luggage tags reading Sweat, Drum, Drift and Eat. An orange line runs beneath them, then bends down to a large photo of hands shaping clay, labelled Clay and salt.">
+    <img class="shot" src="/case-study/img/hero.webp" width="1800" height="1063" alt="The ELSEWHERE CLUB home page. Four small travel photos hang luggage tags reading Sweat, Drum, Drift and Eat. An orange line runs beneath them, then bends down to a large photo of hands shaping clay, labelled Clay and salt.">
   </div>
 </header>
 
@@ -233,7 +237,7 @@ td:first-child { font-weight: 600; }
   <section class="part">
     <div class="head"><p class="label">01 · Overview</p><h2 id="overview">In short</h2></div>
     <div class="body">
-      <p>The brief asked for a landing page, a discovery page, a booking flow, an account area and a prototype for a boutique travel company. The result is a working, responsive web app with 114 sample trips in 112 countries, four of which can be booked from start to finish.</p>
+      <p>The brief asked for a landing page, a discovery page, a booking flow, an account area and a prototype for <span class="brand">Elsewhere Club</span>, a boutique travel and experience company that curates unique travel experiences. The result is a working, responsive web app with 114 sample trips in 112 countries, four of which can be booked from start to finish.</p>
       <p>The design puts its effort where a new travel company is weakest. Visitors have to understand an unusual trip and trust an unknown name before they pay.</p>
       <div class="note">
         <p><strong>No one outside the project has tested it yet.</strong> The trips, hosts and prices are invented, and payments are simulated. Where this page describes what people need, it’s an assumption from the brief, labelled as one. The testing plan is at the end.</p>
@@ -275,7 +279,7 @@ td:first-child { font-weight: 600; }
   <section class="part">
     <div class="head"><p class="label">04 · Problem</p><h2 id="problem">The gap in the brief</h2></div>
     <div class="body">
-      <p>The brief says Elsewhere Club is about “the people you meet, the stories you collect and the memories you create”. Its list of deliverables describes a standard site for browsing destinations and booking.</p>
+      <p>The brief says <span class="brand">Elsewhere Club</span> is about “the people you meet, the stories you collect and the memories you create”. Its list of deliverables describes a standard site for browsing destinations and booking.</p>
       <p>Closing that gap became the project. The product should work the way the brand talks, so the first question is how you want to spend your days, and the place can come second.</p>
       <p>Working from a brief alone meant separating what it states from what had to be guessed. These guesses carry the most risk:</p>
       <div class="scroll" role="region" aria-label="Riskiest assumptions" tabindex="0">
@@ -507,7 +511,7 @@ td:first-child { font-weight: 600; }
 
 <footer class="end small">
   <div class="wrap">
-    <p>Elsewhere Club, a case study by Olatunji Abolaji, 2026</p>
+    <p><span class="brand">Elsewhere Club</span>, a case study by Olatunji Abolaji, 2026</p>
     <p>Photos are openly licensed stand-ins by several photographers, cropped and resized. <a href="/photo-credits">See the photo credits</a></p>
   </div>
 </footer>

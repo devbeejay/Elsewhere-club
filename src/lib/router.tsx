@@ -1,3 +1,4 @@
+import { BRAND } from "../data/brand.ts";
 import { useEffect, useLayoutEffect, useSyncExternalStore, type ComponentProps } from "react";
 
 /**
@@ -87,7 +88,7 @@ export function useNavigationLock(active: boolean) {
 export function usePage(title: string) {
   const { path } = useLocation();
   useEffect(() => {
-    document.title = title === "Elsewhere Club" ? title : `${title} | Elsewhere Club`;
+    document.title = title === BRAND ? title : `${title} | ${BRAND}`;
   }, [title]);
   useLayoutEffect(() => {
     if (arrival === "first") return;
