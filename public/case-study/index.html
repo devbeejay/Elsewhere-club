@@ -19,105 +19,178 @@
 <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>
-/* Layout: one reading column with its heading held in a left margin, and product images that break out of it. Uses the product's own identity, in one look. */
+/* Editorial layout: one reading column with its heading in a left margin, and product images on soft plates. Playful touches come from the product itself: luggage-tag labels and the orange route line. */
 :root {
   --ocean: #173b50;
   --ocean-deep: #0e2736;
   --orange: #e98758;
   --rust: #a3451a;
   --sand: #e9d8bc;
+  --plate: #efe6d6;
   --paper: #f8f5ef;
   --slate: #4a5f6b;
   --olive-wash: #e9ebdd;
+  --hairline: rgb(14 39 54 / 12%);
+  --lift: 0 1px 2px rgb(14 39 54 / 6%), 0 28px 56px -28px rgb(14 39 54 / 34%);
   --display: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
   --text: "Figtree", system-ui, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ocean); font: 400 1.0625rem/1.65 var(--text); }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ocean); font: 400 1.0625rem/1.7 var(--text); -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, ul, ol, figure, dl, dd, blockquote { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 img { display: block; width: 100%; height: auto; }
-a { color: var(--rust); text-underline-offset: .2em; }
+a { color: var(--rust); text-underline-offset: .22em; text-decoration-thickness: 1px; }
 a:hover { color: var(--ocean); }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 h1, h2, h3 { font-family: var(--display); text-wrap: balance; }
-h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 700; line-height: 1.04; }
-h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); font-weight: 600; line-height: 1.15; }
-h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
-.wrap { max-width: 76rem; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.small { font-size: .9375rem; line-height: 1.5; }
+h1 { font-size: clamp(3rem, 9vw, 7rem); font-weight: 700; line-height: .98; letter-spacing: -.03em; }
+h2 { font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; }
+h3 { font-size: 1.3125rem; font-weight: 600; line-height: 1.3; letter-spacing: -.005em; }
+strong { font-weight: 600; }
+.wrap { max-width: 78rem; margin-inline: auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.small { font-size: .9375rem; line-height: 1.55; }
 .muted { color: var(--slate); }
 
-.top { margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 4rem); background: linear-gradient(var(--ocean), var(--ocean)) top / 100% calc(100% - 8rem) no-repeat; color: var(--paper); }
+/* Header */
+.top { margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + clamp(3.5rem, 8vw, 6.5rem)); background: linear-gradient(var(--ocean), var(--ocean)) top / 100% calc(100% - 10rem) no-repeat; color: var(--paper); }
 .top a { color: inherit; }
-.lede { max-width: 42rem; margin-top: 1.5rem; font-size: clamp(1.125rem, 2vw, 1.375rem); line-height: 1.5; }
-.kicker { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.25rem; color: var(--sand); font-size: .9375rem; font-weight: 600; letter-spacing: .02em; }
+.kicker { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.5rem; color: var(--sand); font-size: .9375rem; font-weight: 600; letter-spacing: .02em; }
 .kicker::before { content: ""; width: 2.5rem; height: 2px; border-radius: 1px; background: var(--orange); }
-.actions { display: flex; flex-wrap: wrap; gap: .75rem 1rem; margin-top: 2rem; }
-.btn { display: inline-flex; align-items: center; min-height: 3rem; padding: .75rem 1.5rem; border-radius: 8px; background: var(--orange); color: var(--ocean-deep); font-weight: 600; text-decoration: none; }
-.top .btn { color: var(--ocean-deep); }
+.lede { max-width: 38rem; margin-top: 1.75rem; color: rgb(248 245 239 / 86%); font-size: clamp(1.125rem, 2vw, 1.4375rem); line-height: 1.5; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.25rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 3.125rem; padding: .75rem 1.5rem; border-radius: 999px; background: var(--orange); color: var(--ocean-deep); font-weight: 600; text-decoration: none; }
+.top .btn, .band .btn { color: var(--ocean-deep); }
 .btn:hover { background: #df7641; color: var(--ocean-deep); }
-.top .btn.ghost { background: none; color: var(--paper); box-shadow: inset 0 0 0 1px rgb(248 245 239 / 60%); }
-.top .btn.ghost:hover { background: rgb(248 245 239 / 14%); }
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1.25rem 2.5rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgb(233 216 188 / 30%); }
+.btn.ghost, .top .btn.ghost, .band .btn.ghost { background: none; color: var(--paper); box-shadow: inset 0 0 0 1px rgb(248 245 239 / 45%); }
+.btn.ghost:hover { background: rgb(248 245 239 / 12%); }
+.toc { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: 3rem; font-size: .9375rem; }
+.toc a { color: var(--sand); text-decoration: none; padding-block: .25rem; }
+.toc a:hover { color: var(--paper); text-decoration: underline; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1.25rem 2.5rem; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgb(233 216 188 / 22%); }
 .facts dt { color: var(--sand); font-size: .875rem; }
-.facts dd { font-weight: 600; line-height: 1.45; }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 1rem 2.5rem; margin-block: 2rem 3.5rem; color: var(--sand); font-size: .9375rem; line-height: 1.3; }
-.top .shot { outline: 1px solid rgb(248 245 239 / 18%); }
-.stats b { display: block; color: var(--paper); font-family: var(--display); font-size: 2.5rem; font-weight: 700; line-height: 1.1; }
-.shot { border-radius: 4px; overflow: hidden; box-shadow: 0 1px 0 rgb(14 39 54 / 12%), 0 18px 40px rgb(14 39 54 / 16%); }
+.facts dd { font-weight: 500; line-height: 1.45; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 1.25rem 2.5rem; margin-top: 2.5rem; color: var(--sand); font-size: .9375rem; line-height: 1.3; }
+.stats b { display: flex; align-items: flex-start; gap: .25rem; color: var(--paper); font-family: var(--display); font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; }
+.stats b::after { content: ""; width: .5rem; height: .5rem; margin-top: .45rem; border-radius: 50%; background: var(--orange); }
+.hroute { display: block; width: 100%; height: 4.5rem; margin-block: 2rem .5rem; overflow: visible; }
+.hroute path { fill: none; stroke: var(--orange); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.top .shot { border-radius: 18px; box-shadow: 0 0 0 1px rgb(248 245 239 / 14%), 0 40px 80px -40px rgb(0 0 0 / 55%); }
 
-main { padding-block: 5rem; display: grid; gap: 6rem; }
-.part { display: grid; gap: 1.5rem 4rem; }
-.body { display: grid; gap: 1.25rem; min-width: 0; }
-.body > p, .body > ul { max-width: 41rem; }
-.note { padding: 1.5rem; background: var(--olive-wash); border-radius: 12px; }
+/* Rhythm */
+main { padding-block: clamp(5rem, 10vw, 8rem); display: grid; gap: clamp(6rem, 12vw, 10rem); }
+.part { display: grid; gap: 2rem 4rem; }
+.body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; min-width: 0; }
+.body > p, .body > ul, .body > ol { max-width: 40rem; }
+.head { min-width: 0; display: grid; gap: 1.25rem; align-content: start; }
+h2[id] { scroll-margin-top: 2rem; }
+
+/* Luggage-tag labels, like the tags on the product’s hero */
+.label { justify-self: start; display: inline-flex; align-items: center; gap: .5rem; padding: .3rem .75rem .3rem .55rem; border-radius: 4px 8px 8px 4px; background: var(--sand); color: var(--ocean); font-size: .8125rem; font-weight: 600; line-height: 1.3; letter-spacing: .02em; font-variant-numeric: tabular-nums; transform: rotate(-2deg); box-shadow: 0 6px 14px -8px rgb(14 39 54 / 40%); }
+.label::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--paper); box-shadow: 0 0 0 1.5px var(--orange); }
+section:nth-of-type(even) .label { transform: rotate(1.5deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .label { transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+  .part:hover .label, .decisions:hover > .head .label { transform: rotate(0); }
+}
+
+.note { padding: 1.5rem 1.75rem; background: var(--olive-wash); border-radius: 18px; }
 .note p + p { margin-top: .5rem; }
-.wide { margin-top: 1.5rem; display: grid; gap: .75rem; }
-figcaption { color: var(--slate); font-size: .9375rem; line-height: 1.5; max-width: 41rem; }
-.points { display: grid; gap: .75rem; padding-left: 1.1rem; list-style: disc; }
-.points li::marker { color: var(--orange); }
-strong { font-weight: 600; }
+.wide { margin-top: 1rem; display: grid; gap: 1rem; }
+figcaption { color: var(--slate); font-size: .9375rem; line-height: 1.5; max-width: 40rem; }
+.points { display: grid; gap: .875rem; }
+.points li { position: relative; padding-left: 1.75rem; }
+.points li::before { content: ""; position: absolute; left: 0; top: .8em; width: 1rem; height: 2px; border-radius: 1px; background: var(--orange); }
 
-.scroll { overflow-x: auto; }
+/* Images */
+.shot { border-radius: 14px; overflow: hidden; box-shadow: var(--lift); }
+@media (prefers-reduced-motion: no-preference) {
+  main .shot, .phones img, .mini img { transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s; }
+  main .shot:hover { transform: translateY(-4px) rotate(-.3deg); }
+  .phones img:nth-child(1):hover { transform: rotate(-2deg) translateY(-4px); }
+  .phones img:nth-child(2):hover { transform: rotate(2deg) translateY(-4px); }
+}
+
+.scroll { overflow-x: auto; max-width: 100%; }
+.part > *, .decision > * { min-width: 0; }
 table { width: 100%; min-width: 36rem; border-collapse: collapse; text-align: left; font-size: 1rem; line-height: 1.45; }
-th { font-weight: 600; }
-th, td { padding: .875rem 1.25rem .875rem 0; border-bottom: 1px solid var(--sand); vertical-align: top; }
+th { font-weight: 600; font-size: .875rem; color: var(--slate); }
+th, td { padding: 1rem 1.25rem 1rem 0; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+td:first-child { font-weight: 600; }
 
-.decisions { display: grid; gap: 5rem; }
-.decision { display: grid; gap: 1.5rem 3rem; align-items: center; }
-.decision div { display: grid; gap: .75rem; min-width: 0; }
-.phones { display: grid; grid-template-columns: repeat(2, minmax(0, 15rem)); gap: 1.25rem; justify-content: center; }
-.phones img { border-radius: 14px; box-shadow: 0 12px 30px rgb(14 39 54 / 16%); }
+/* Decisions: text beside a plate */
+.decisions { display: grid; gap: clamp(4rem, 8vw, 7rem); }
+.decision { display: grid; gap: 2rem 4rem; align-items: center; }
+.decision div { display: grid; gap: .875rem; min-width: 0; }
+.decision > :nth-child(2) { padding: clamp(1rem, 3.5vw, 3rem); background: var(--plate); border-radius: 28px; box-shadow: none; overflow: visible; }
+.decision > img:nth-child(2) { border-radius: 28px; }
+.decision > :nth-child(2) .shot { box-shadow: var(--lift); }
+.phones { display: grid; grid-template-columns: repeat(2, minmax(0, 15rem)); gap: clamp(.75rem, 3vw, 2rem); justify-content: center; }
+.phones img { border-radius: 20px; box-shadow: var(--lift); }
+.phones img:nth-child(1) { transform: rotate(-1.5deg); }
+.phones img:nth-child(2) { transform: rotate(1.5deg) translateY(1.5rem); }
 
-.contrast { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; max-width: 41rem; }
+.contrast { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; max-width: 40rem; }
 /* The first sample fails on purpose, so it is drawn as a picture and explained in readable text. */
 .contrast div { display: grid; gap: .5rem; }
 .contrast svg { display: block; width: 100%; max-width: 15rem; height: auto; }
+.swatches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem 1rem; max-width: 46rem; margin-top: 1rem; font-size: .875rem; line-height: 1.35; color: var(--slate); }
+.swatches li { display: grid; gap: .2rem; }
+.swatches i { display: block; aspect-ratio: 1; border-radius: 50%; max-width: 5.5rem; margin-bottom: .5rem; box-shadow: inset 0 0 0 1px var(--hairline); }
+.swatches b { color: var(--ocean); font-weight: 600; }
+.type { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; max-width: 46rem; }
+.type > div { display: flex; align-items: center; gap: 1.5rem; padding: 1.5rem 1.75rem; background: var(--plate); border-radius: 20px; }
+.aa { font-family: var(--display); font-size: 3.5rem; font-weight: 700; line-height: 1; letter-spacing: -.02em; }
+.aa.text { font-family: var(--text); font-weight: 500; }
 
-.tally { display: flex; flex-wrap: wrap; gap: .5rem 2rem; font-variant-numeric: tabular-nums; }
-.tally b { font-family: var(--display); font-size: 2rem; line-height: 1.2; margin-right: .4rem; }
-.changes { display: grid; gap: 1.5rem; max-width: 50rem; }
-.changes li { display: grid; gap: .25rem 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--sand); }
+.tally { display: flex; flex-wrap: wrap; gap: .5rem 2.5rem; font-variant-numeric: tabular-nums; color: var(--slate); }
+.tally b { font-family: var(--display); font-size: clamp(2.25rem, 4vw, 3rem); line-height: 1.1; margin-right: .4rem; color: var(--ocean); letter-spacing: -.02em; }
+.changes { display: grid; gap: 0; max-width: 50rem; border-top: 1px solid var(--hairline); }
+.changes li { display: grid; gap: .375rem 2.5rem; padding-block: 1.5rem; border-bottom: 1px solid var(--hairline); }
 .changes h3 { grid-column: 1 / -1; }
+
+.process { margin-top: 1rem; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); margin-top: 1.5rem; }
+.steps li { position: relative; padding: 2rem 1rem 1.5rem 0; border-top: 2px solid var(--orange); font-size: .9375rem; line-height: 1.45; color: var(--slate); }
+.steps li::before { content: ""; position: absolute; left: 0; top: -8px; width: 14px; height: 14px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 2px var(--ocean); }
+.steps b { display: block; margin-bottom: .25rem; color: var(--ocean); font-family: var(--display); font-size: 1.125rem; font-weight: 600; }
+.steps .detour { margin-top: 1.5rem; }
+.steps .next { border-top-style: dashed; }
+.steps .next::before { background: var(--ocean); box-shadow: 0 0 0 3px var(--orange); }
+.rounds { display: grid; gap: 1rem; max-width: 40rem; }
+.rounds li { padding-left: 1.25rem; border-left: 2px solid var(--orange); }
 
 .stack { display: grid; gap: 1.5rem; min-width: 0; }
 .stack figure { display: grid; gap: .75rem; align-content: start; }
 .minis { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
 .minis figure { display: grid; gap: .75rem; align-content: start; }
-.mini { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
-.mini img { border-radius: 8px; box-shadow: 0 1px 0 rgb(14 39 54 / 12%), 0 8px 20px rgb(14 39 54 / 10%); }
+.mini { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; padding: 1rem; background: var(--plate); border-radius: 20px; }
+.mini img { border-radius: 10px; box-shadow: var(--lift); }
 .pair { display: grid; gap: 2rem; }
-.band { background: var(--ocean); color: var(--paper); padding-block: 5rem; }
+
+.band { background: var(--ocean); color: var(--paper); padding-block: clamp(5rem, 10vw, 8rem); }
 .band .muted { color: var(--sand); }
-.band .points li::marker { color: var(--orange); }
-.end { padding-block: 3rem; background: var(--ocean-deep); color: var(--paper); }
-.end a { color: inherit; }
+.band .label { background: var(--sand); }
+.end { padding-block: 2.5rem; background: var(--ocean-deep); color: rgb(248 245 239 / 75%); }
+.end a { color: var(--paper); }
 .end .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 3rem; }
 .end p { max-width: 36rem; }
 
+@media (max-width: 59.99rem) {
+  .steps { grid-template-columns: minmax(0, 1fr); margin-left: 8px; }
+  .steps li { border-top: 0; border-left: 2px solid var(--orange); padding: 0 0 1.5rem 1.5rem; }
+  .steps li::before { left: -8px; top: .3rem; }
+  .steps .next { border-left-style: dashed; }
+  .steps .detour { margin: 0 0 0 1.25rem; }
+  .decision > :nth-child(2) { border-radius: 20px; }
+}
 @media (min-width: 60rem) {
-  .part { grid-template-columns: 17rem minmax(0, 1fr); }
+  .part { grid-template-columns: 19rem minmax(0, 1fr); }
+  .part h2 { font-size: clamp(2rem, 3vw, 2.625rem); }
+  .steps { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .swatches { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .part > .wide { grid-column: 1 / -1; }
   .decision { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
   .decision.flip > :first-child { order: 1; }
@@ -137,6 +210,9 @@ th, td { padding: .875rem 1.25rem .875rem 0; border-bottom: 1px solid var(--sand
       <a class="btn" href="/">Try the live site</a>
       <a class="btn ghost" href="https://github.com/devbeejay/Elsewhere-club">Read the code</a>
     </div>
+    <nav class="toc" aria-label="Contents">
+      <a href="#problem">Problem</a><a href="#decisions">Decisions</a><a href="#visual">Visual system</a><a href="#audit">Audits</a><a href="#iteration">Iteration</a><a href="#build">Build</a><a href="#next">What’s next</a>
+    </nav>
     <dl class="facts">
       <div><dt>Designer</dt><dd>Olatunji Abolaji</dd></div>
       <div><dt>Role</dt><dd>Product design lead, from brief to launch</dd></div>
@@ -149,13 +225,14 @@ th, td { padding: .875rem 1.25rem .875rem 0; border-bottom: 1px solid var(--sand
       <li><b>30</b> audit fixes</li>
       <li><b>0</b> accessibility violations</li>
     </ul>
+    <svg class="hroute" viewBox="0 0 1200 72" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 12 H880 C960 12 980 60 1060 60 H1200"/></svg>
     <img class="shot" src="/case-study/img/hero.webp" width="1800" height="1063" alt="The Elsewhere Club home page. Four small travel photos hang luggage tags reading Sweat, Drum, Drift and Eat. An orange line runs beneath them, then bends down to a large photo of hands shaping clay, labelled Clay and salt.">
   </div>
 </header>
 
 <main class="wrap">
   <section class="part">
-    <h2>In short</h2>
+    <div class="head"><p class="label">01 · Overview</p><h2 id="overview">In short</h2></div>
     <div class="body">
       <p>The brief asked for a landing page, a discovery page, a booking flow, an account area and a prototype for a boutique travel company. The result is a working, responsive web app with 40 sample trips in 38 countries, four of which can be booked from start to finish.</p>
       <p>The design puts its effort where a new travel company is weakest. Visitors have to understand an unusual trip and trust an unknown name before they pay.</p>
@@ -166,23 +243,38 @@ th, td { padding: .875rem 1.25rem .875rem 0; border-bottom: 1px solid var(--sand
   </section>
 
   <section class="part">
-    <h2>Who did what</h2>
+    <div class="head"><p class="label">02 · My role</p><h2 id="role">Who did what</h2></div>
     <div class="body">
-      <p>I led the project and directed each stage, from framing the problem through design, audit and test planning to launch. Claude, an AI assistant, drafted the research, screens and copy, and wrote the code.</p>
-      <p>My decisions included:</p>
+      <p>I led the project and made the calls at each stage, from framing the problem to launch. Claude, an AI assistant, drafted research, screens and copy, and wrote the code under my direction. The decisions that mattered most:</p>
       <ul class="points">
-        <li>Designing for travellers from anywhere, instead of one home market.</li>
-        <li>Asking for facts, assumptions and hypotheses to be kept apart, with no invented research.</li>
-        <li>Calling for a critical audit of the finished screens, then having more than half of its findings fixed.</li>
-        <li>Sending the first hero back for a redesign, and replacing the illustrations with real photos.</li>
-        <li>Taking the design past a prototype into a live, working site.</li>
-        <li>Reviewing the live site section by section, then commissioning a second audit of the design system and having all 15 of its findings fixed.</li>
+        <li><strong>Design for travellers from anywhere,</strong> not one home market.</li>
+        <li><strong>No invented research.</strong> Facts, assumptions and hypotheses stay apart.</li>
+        <li><strong>Audit, then fix.</strong> Two critical reviews, with 30 of their findings fixed.</li>
+        <li><strong>Send the hero back</strong> until the idea read at a glance, three rounds in all.</li>
+        <li><strong>Ship it.</strong> Take the design past a prototype into a live, tested site.</li>
       </ul>
     </div>
   </section>
 
   <section class="part">
-    <h2>The gap in the brief</h2>
+    <div class="head"><p class="label">03 · Process</p><h2 id="process">How it came together</h2></div>
+    <div class="body">
+      <p>Like the design, the project ran along a steady route with one detour: a second pass after launch that changed more than I expected.</p>
+    </div>
+    <ol class="steps wide" aria-label="Project stages">
+      <li><b>Brief</b>Reframe what it asks for</li>
+      <li><b>Framing</b>Facts, assumptions and risks</li>
+      <li><b>Design</b>Screens and a token system</li>
+      <li><b>Audit 1</b>28 issues, 15 fixed</li>
+      <li><b>Build</b>A live, tested web app</li>
+      <li class="detour"><b>Second pass</b>Section by section, after launch</li>
+      <li><b>Audit 2</b>15 design system fixes</li>
+      <li class="next"><b>Testing</b>Two moderated rounds, next</li>
+    </ol>
+  </section>
+
+  <section class="part">
+    <div class="head"><p class="label">04 · Problem</p><h2 id="problem">The gap in the brief</h2></div>
     <div class="body">
       <p>The brief says Elsewhere Club is about “the people you meet, the stories you collect and the memories you create”. Its list of deliverables describes a standard site for browsing destinations and booking.</p>
       <p>Closing that gap became the project. The product should work the way the brand talks, so the first question is how you want to spend your days, and the place can come second.</p>
@@ -203,7 +295,7 @@ th, td { padding: .875rem 1.25rem .875rem 0; border-bottom: 1px solid var(--sand
   </section>
 
   <section class="decisions" aria-labelledby="decisions">
-    <h2 id="decisions">Four decisions that shaped it</h2>
+    <div class="head"><p class="label">05 · Key decisions</p><h2 id="decisions">Four decisions that shaped it</h2></div>
 
     <article class="decision">
       <div>
@@ -246,7 +338,7 @@ th, td { padding: .875rem 1.25rem .875rem 0; border-bottom: 1px solid var(--sand
   </section>
 
   <section class="part">
-    <h2>A line that leaves the line</h2>
+    <div class="head"><p class="label">06 · Visual system</p><h2 id="visual">A line that leaves the line</h2></div>
     <div class="body">
       <p>The visual idea is a detour. Layouts are calm and regular, and each main page breaks its own grid once. The orange route line appears in the hero, the daily plans, the booking steps and the confirmation.</p>
       <p>The brief’s colours needed work before they were usable. White on its Sunset Orange can’t be read comfortably, so orange buttons carry dark text and orange text uses a deeper shade.</p>
@@ -255,11 +347,23 @@ th, td { padding: .875rem 1.25rem .875rem 0; border-bottom: 1px solid var(--sand
         <div><svg viewBox="0 0 240 72" role="img" aria-label="Sample button with dark blue text on orange"><rect width="240" height="72" rx="8" fill="#e98758"/><text x="120" y="43" text-anchor="middle" font-family="Figtree, system-ui, sans-serif" font-size="20" font-weight="600" fill="#0e2736">Discover trips</text></svg><p><strong>Dark blue text, 5.9:1.</strong> Passes.</p></div>
       </div>
       <p class="small muted">Text at this size needs a contrast of at least 4.5:1 under WCAG AA.</p>
+      <ul class="swatches" aria-label="Colour palette">
+        <li><i style="background:#173b50"></i><b>Ocean</b>Text and dark surfaces</li>
+        <li><i style="background:#e98758"></i><b>Route</b>The line and main actions</li>
+        <li><i style="background:#a3451a"></i><b>Rust</b>Links</li>
+        <li><i style="background:#e9d8bc"></i><b>Sand</b>Feature bands</li>
+        <li><i style="background:#e9ebdd"></i><b>Olive wash</b>Notes</li>
+        <li><i style="background:#f8f5ef"></i><b>Paper</b>The page</li>
+      </ul>
+      <div class="type">
+        <div><span class="aa">Aa</span><p><strong>Bricolage Grotesque</strong><br><span class="muted">Headings, 600 and 700</span></p></div>
+        <div><span class="aa text">Aa</span><p><strong>Figtree</strong><br><span class="muted">Text, on a scale that starts at 12px</span></p></div>
+      </div>
     </div>
   </section>
 
   <section class="part">
-    <h2>An audit that changed the design</h2>
+    <div class="head"><p class="label">07 · Audit</p><h2 id="audit">An audit that changed the design</h2></div>
     <div class="body">
       <p>Once every screen existed, an expert review and browser tests looked for what was wrong with them. They found 28 issues.</p>
       <p class="tally"><span><b>2</b>critical</span><span><b>8</b>high</span><span><b>14</b>medium</span><span><b>4</b>low</span></p>
@@ -274,11 +378,14 @@ th, td { padding: .875rem 1.25rem .875rem 0; border-bottom: 1px solid var(--sand
   </section>
 
   <section class="part">
-    <h2>Rethinking the hero</h2>
+    <div class="head"><p class="label">08 · Iteration</p><h2 id="iteration">Rethinking the hero</h2></div>
     <div class="body">
-      <p>The first home page showed five equal illustrations with one slightly out of place. It read as a layout mistake. The text and button also sat a long way from the headline.</p>
-      <p>The second version makes the difference in scale obvious and lets the line carry the idea. Photos replaced the illustrations, the copy names real activities, and the large photo links to a trip with its price.</p>
-      <p>The third round finished the idea. The small photos were only captioned, and two said “Dates soon”, which made the row uneven and led nowhere. Each one now hangs a luggage tag with a verb (Sweat, Drum, Drift, Eat) and links to its trip, or to the trip list for that place. The route bends down from the row and ends at the pinned name of the featured trip, so the detour has somewhere to arrive.</p>
+      <p>The hero had to show the whole idea in one look: ordinary trips in a row, and one that takes a detour.</p>
+      <ol class="rounds">
+        <li><strong>Round 1.</strong> Five equal illustrations, one slightly out of place. It read as a layout mistake.</li>
+        <li><strong>Round 2.</strong> Photos and a clear difference in scale, but the small captions led nowhere and two said “Dates soon”.</li>
+        <li><strong>Round 3.</strong> Each photo wears a luggage tag with a verb (Sweat, Drum, Drift, Eat) and links to its trips. The route bends down and ends at the featured trip’s name, so the detour arrives somewhere.</li>
+      </ol>
     </div>
     <div class="wide pair">
       <figure class="wide"><img class="shot" src="/case-study/img/hero-before.webp" width="1800" height="1025" loading="lazy" alt="The first hero: a three-line headline above five equal illustrations, one slightly lower than the rest."><figcaption>First round: equal illustrations</figcaption></figure>
@@ -288,7 +395,7 @@ th, td { padding: .875rem 1.25rem .875rem 0; border-bottom: 1px solid var(--sand
   </section>
 
   <section class="part">
-    <h2>A second pass on the live site</h2>
+    <div class="head"><p class="label">09 · After launch</p><h2 id="after-launch">A second pass on the live site</h2></div>
     <div class="body">
       <p>With the site live, I went back through it a section at a time and asked one question of each: does it read the way it’s meant to, at a glance? Where the answer was no, the fix was usually to finish an idea that was already there, not to add a new one.</p>
     </div>
@@ -346,7 +453,7 @@ th, td { padding: .875rem 1.25rem .875rem 0; border-bottom: 1px solid var(--sand
   </section>
 
   <section class="part">
-    <h2>A second audit, of the design system</h2>
+    <div class="head"><p class="label">10 · Design system</p><h2 id="system">A second audit, of the design system</h2></div>
     <div class="body">
       <p>The first audit asked whether the product worked. The second asked whether the design held together: tokens, type, navigation and the small details. It found 15 issues, and all 15 are fixed.</p>
       <p class="tally"><span><b>4</b>tokens</span><span><b>4</b>type</span><span><b>2</b>navigation</span><span><b>5</b>phone and polish</span></p>
@@ -365,7 +472,7 @@ th, td { padding: .875rem 1.25rem .875rem 0; border-bottom: 1px solid var(--sand
   </section>
 
   <section class="part">
-    <h2>Built to be used</h2>
+    <div class="head"><p class="label">11 · Build</p><h2 id="build">Built to be used</h2></div>
     <div class="body">
       <p>The site is written in TypeScript and React, with plain CSS built on the design’s own colour and spacing values. React is its only runtime dependency.</p>
       <ul class="points">
@@ -382,7 +489,7 @@ th, td { padding: .875rem 1.25rem .875rem 0; border-bottom: 1px solid var(--sand
 
 <section class="band">
   <div class="wrap part">
-    <h2>What happens next</h2>
+    <div class="head"><p class="label">12 · Next</p><h2 id="next">What happens next</h2></div>
     <div class="body">
       <p>Two rounds of moderated testing are planned, with six people in each and time to fix problems in between. People will choose a trip, book it, change it, deal with a declined card and find out what they’d get back if they cancelled.</p>
       <p>Success depends on what they do and understand. The targets for each round include:</p>
@@ -392,13 +499,17 @@ th, td { padding: .875rem 1.25rem .875rem 0; border-bottom: 1px solid var(--sand
         <li>Nobody is wrong about whether their card was charged.</li>
       </ul>
       <p>Before any real launch, the product also needs a privacy notice and terms, places held during checkout, and photos of the actual trips. The missing privacy information is the one critical audit issue still open.</p>
+      <div class="actions">
+        <a class="btn" href="/">Try the live site</a>
+        <a class="btn ghost" href="https://github.com/devbeejay/Elsewhere-club">Read the code</a>
+      </div>
     </div>
   </div>
 </section>
 
 <footer class="end small">
   <div class="wrap">
-    <p><a href="/">Try the live site</a> or <a href="https://github.com/devbeejay/Elsewhere-club">read the code</a></p>
+    <p>Elsewhere Club, a case study by Olatunji Abolaji, 2026</p>
     <p>Photos are openly licensed stand-ins by several photographers, cropped and resized. <a href="/photo-credits">See the photo credits</a></p>
   </div>
 </footer>
