@@ -3,7 +3,7 @@ import { SUPPORT_EMAIL } from "../data/contact.ts";
 import { countdown, refundAmount } from "../domain/dates.ts";
 import { callName, isInternationalPhone, PHONE_ERROR } from "../domain/traveller.ts";
 import { Button } from "../components/Button.tsx";
-import { Switch, TextField } from "../components/Form.tsx";
+import { Optional, Switch, TextField } from "../components/Form.tsx";
 import { Hero } from "../components/Hero.tsx";
 import { Icon } from "../components/Icon.tsx";
 import { InviteFriends } from "../components/InviteFriends.tsx";
@@ -50,7 +50,7 @@ export function UpcomingTrip({ booking, trip, dates, quote }: Props) {
 
       <div className="two-up">
         <section>
-          <h2 className="title">Getting there</h2>
+          <h2 className="h3">Getting there</h2>
           <p>
             <strong>
               {dates.arrival}, by {details.meeting.by}.
@@ -64,7 +64,7 @@ export function UpcomingTrip({ booking, trip, dates, quote }: Props) {
           </p>
         </section>
         <section>
-          <h2 className="title">Your host, {host}</h2>
+          <h2 className="h3">Your host, {host}</h2>
           <p>
             You’ll get a direct number for {host} by {dates.halfRefundBy}. Until then, the Elsewhere
             team can help at <SupportLink />.
@@ -109,23 +109,28 @@ function GetReady({
 
   const task = (id: TaskId, title: string, hint: string, isDone: boolean, body: ReactNode) => (
     <li className={styles.task}>
-      <h3>
-        <button
-          type="button"
-          aria-expanded={open === id}
-          onClick={() => setOpen(open === id ? null : id)}
-        >
-          <span aria-hidden="true" className={classes(styles.mark, isDone && styles.done)}>
-            {isDone && <Icon name="check" size={14} stroke={3.5} />}
-          </span>
-          <span>
-            <strong>{title}</strong>
-            <br />
-            <span className="small muted">{hint}</span>
-          </span>
-          <span className="small muted">{isDone ? "Done" : "To do"}</span>
-        </button>
-      </h3>
+      {/* Only the title is the heading. The hint and status describe the button, and the whole row opens it. */}
+      <div className={styles.taskRow}>
+        <span aria-hidden="true" className={classes(styles.mark, isDone && styles.done)}>
+          {isDone && <Icon name="check" size={14} stroke={3.5} />}
+        </span>
+        <h3 className={styles.taskTitle}>
+          <button
+            type="button"
+            aria-expanded={open === id}
+            aria-describedby={`${id}-hint ${id}-status`}
+            onClick={() => setOpen(open === id ? null : id)}
+          >
+            {title}
+          </button>
+        </h3>
+        <span id={`${id}-hint`} className={`small muted ${styles.taskHint}`}>
+          {hint}
+        </span>
+        <span id={`${id}-status`} className={`small muted ${styles.taskStatus}`}>
+          {isDone ? "Done" : "To do"}
+        </span>
+      </div>
       {open === id && <div className={`stack ${styles.taskBody}`}>{body}</div>}
     </li>
   );
@@ -133,7 +138,7 @@ function GetReady({
   return (
     <section>
       <div className={styles.head}>
-        <h2 className="h2">Get ready</h2>
+        <h2 className="h3">Get ready</h2>
         <p role="status" className="small muted">
           {done === 3 ? "All done" : `${done} of 3 done`}
         </p>
@@ -220,7 +225,7 @@ function MeetYourGroup({ people }: { people: { id: string; name: string; text: s
     update({ account: { ...account, ...change } });
   return (
     <section>
-      <h2 className="h2">Meet your group</h2>
+      <h2 className="h3">Meet your group</h2>
       <div className={styles.card}>
         <Switch
           label="Show me to the group"
@@ -235,7 +240,11 @@ function MeetYourGroup({ people }: { people: { id: string; name: string; text: s
               write here. Nothing else.
             </p>
             <TextField
-              label="A line about you (optional)"
+              label={
+                <>
+                  A line about you <Optional />
+                </>
+              }
               maxLength={100}
               autoComplete="off"
               value={account.bio}
@@ -308,12 +317,12 @@ function CancelTrip({
         : "It’s too late for a refund. If you cancel today, you won’t get any money back.";
   return (
     <section>
-      <h2 className="title">Change or cancel</h2>
+      <h2 className="h3">Change or cancel</h2>
       <p>
         To change your date or room, email <SupportLink />.
       </p>
       {confirming ? (
-        <div style={{ marginTop: "1rem" }}>
+        <div style={{ marginTop: "var(--space-4)" }}>
           <Notice tone="error" title={`Cancel ${title}?`} role="group" focusKey="confirm">
             <p>{refundText} Your place will go to someone else.</p>
             <div className={styles.confirm}>

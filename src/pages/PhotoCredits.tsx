@@ -1,13 +1,13 @@
 import { photos, type PhotoId } from "../data/photos.ts";
 import { Photo } from "../components/Photo.tsx";
-import { Shell } from "../components/Shell.tsx";
-import { Link, usePage } from "../lib/router.tsx";
+import { Shell, SiteNav } from "../components/Shell.tsx";
+import { usePage } from "../lib/router.tsx";
 import styles from "./PhotoCredits.module.css";
 
 export function PhotoCredits() {
   usePage("Photo credits");
   return (
-    <Shell nav={<Link to="/trips">All trips</Link>}>
+    <Shell nav={<SiteNav />}>
       <div className={`container ${styles.page}`}>
         <h1 className="h1">Photo credits</h1>
         <p>

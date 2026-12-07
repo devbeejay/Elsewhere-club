@@ -9,6 +9,9 @@ interface FieldText {
   error?: string;
 }
 
+/** “(optional)” after a label or legend, styled the same everywhere. */
+export const Optional = () => <span className={styles.optional}>(optional)</span>;
+
 /** Links a label, hint and error to one control, so every field announces the same way. */
 function useField({ hint, error }: Pick<FieldText, "hint" | "error">, givenId?: string) {
   const generated = useId();
@@ -147,19 +150,22 @@ type ChoiceProps = Omit<ComponentProps<"input">, "type"> & {
   label: ReactNode;
   text?: ReactNode;
   price?: string;
+  /** A short status in place of a price, such as “Waitlist”. Marks the choice as not open. */
+  tag?: string;
   /** A single line, for short answers. */
   compact?: boolean;
   ref?: Ref<HTMLInputElement>;
 };
 
-export function Choice({ label, text, price, compact = false, ...props }: ChoiceProps) {
+export function Choice({ label, text, price, tag, compact = false, ...props }: ChoiceProps) {
   return (
-    <label className={classes(styles.choice, compact && styles.compact)}>
+    <label className={classes(styles.choice, compact && styles.compact, tag && styles.closed)}>
       <input {...props} />
       <span className={styles.choiceBody}>
         <span className={classes("row", !compact && "strong")}>
           <span>{label}</span>
           {price && <span className="numbers">{price}</span>}
+          {tag && <span className={`small ${styles.tag}`}>{tag}</span>}
         </span>
         {text && <span className={styles.choiceText}>{text}</span>}
       </span>

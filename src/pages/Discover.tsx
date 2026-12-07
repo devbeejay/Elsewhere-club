@@ -25,10 +25,10 @@ import { BottomBar } from "../components/BottomBar.tsx";
 import { Button } from "../components/Button.tsx";
 import { SelectField } from "../components/Form.tsx";
 import { Icon } from "../components/Icon.tsx";
-import { Footer, Shell } from "../components/Shell.tsx";
+import { Footer, Shell, SiteNav } from "../components/Shell.tsx";
 import { TripCard } from "../components/TripCard.tsx";
 import { listNames, plural } from "../lib/format.ts";
-import { Link, navigate, useLocation, usePage } from "../lib/router.tsx";
+import { navigate, useLocation, usePage } from "../lib/router.tsx";
 import { useRegions } from "../lib/places.ts";
 import { useIsWide } from "../lib/useMediaQuery.ts";
 import { toggleItem, useStore } from "../state/store.tsx";
@@ -94,7 +94,7 @@ export function Discover() {
     requestAnimationFrame(() => opener.current?.focus());
   };
 
-  const nav = state.booking && <Link to="/account">Your trip</Link>;
+  const nav = <SiteNav />;
   const result = found.length ? plural(found.length, "trip") : "No trips match";
 
   const selectFields = selects.map((filter) => (

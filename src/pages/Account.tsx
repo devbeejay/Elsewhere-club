@@ -2,11 +2,11 @@ import { useState, type ReactNode } from "react";
 import { trips } from "../data/trips.ts";
 import { priceText } from "../domain/booking.ts";
 import { Button, ButtonLink } from "../components/Button.tsx";
-import { Switch, TextField } from "../components/Form.tsx";
+import { Optional, Switch, TextField } from "../components/Form.tsx";
 import { Icon, type IconName } from "../components/Icon.tsx";
 import { ErrorSummary, Notice } from "../components/Notice.tsx";
 import { Photo } from "../components/Photo.tsx";
-import { Shell } from "../components/Shell.tsx";
+import { Shell, SiteNav } from "../components/Shell.tsx";
 import { classes, formatEuro } from "../lib/format.ts";
 import { Link, navigate, useLocation, usePage } from "../lib/router.tsx";
 import { useIsWide } from "../lib/useMediaQuery.ts";
@@ -36,7 +36,7 @@ export function AccountLayout({ children }: { children: ReactNode }) {
     </nav>
   );
   return (
-    <Shell nav={<Link to="/trips">All trips</Link>} after={!isWide && nav}>
+    <Shell nav={<SiteNav account={false} />} after={!isWide && nav}>
       <div className={`container ${styles.layout}`}>
         {isWide && nav}
         <div className={`stack ${styles.content}`}>{children}</div>
@@ -177,7 +177,11 @@ export function Profile() {
         <div className="two-up">
           <TextField label="Full name" autoComplete="name" aria-required {...field("name")} />
           <TextField
-            label="What should we call you? (optional)"
+            label={
+              <>
+                What should we call you? <Optional />
+              </>
+            }
             autoComplete="nickname"
             {...field("nickname")}
           />

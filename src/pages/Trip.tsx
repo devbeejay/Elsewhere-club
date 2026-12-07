@@ -98,6 +98,7 @@ function Dates({ trip, choice, wide }: { trip: BookableTrip; choice: DateChoice;
             checked={chosen?.id === departure.id}
             onChange={() => choice.choose(departure.id)}
             label={departureDates(trip, departure).label}
+            tag={departure.placesLeft === 0 ? "Waitlist" : undefined}
             text={
               <span className="small">
                 {waitingAs && chosen?.id === departure.id

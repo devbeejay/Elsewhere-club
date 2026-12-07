@@ -146,7 +146,8 @@ export function Checkout({
                       className={classes(styles.step, index < step && styles.reached)}
                     >
                       {label}
-                      {index + 1 < step && ", done"}
+                      {/* The filled dot shows it; the words are for screen readers. */}
+                      {index + 1 < step && <span className="visually-hidden">, done</span>}
                     </li>
                   ))}
                 </ol>

@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
-import { Link } from "../lib/router.tsx";
+import { Link, useLocation } from "../lib/router.tsx";
+import { useStore } from "../state/store.tsx";
+import { Icon } from "./Icon.tsx";
 import styles from "./Shell.module.css";
 
 interface ShellProps {
@@ -42,6 +44,30 @@ export function Shell({ nav, footer, after, children }: ShellProps) {
         {after}
       </div>
       {footer}
+    </>
+  );
+}
+
+/**
+ * The same links on every page outside checkout: all trips, then the booked trip or, before
+ * anything is booked, the saved trips, so a bookmark always leads somewhere.
+ */
+export function SiteNav({ account = true }: { account?: boolean }) {
+  const { path } = useLocation();
+  const { state } = useStore();
+  const saved = state.savedTrips.length;
+  return (
+    <>
+      {path !== "/trips" && <Link to="/trips">All trips</Link>}
+      {account && state.booking && <Link to="/account">Your trip</Link>}
+      {account && !state.booking && saved > 0 && (
+        <Link to="/account/saved">
+          <Icon name="bookmark" filled />
+          <span>
+            Saved <span className="numbers">({saved})</span>
+          </span>
+        </Link>
+      )}
     </>
   );
 }
