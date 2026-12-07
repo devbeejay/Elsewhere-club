@@ -9,7 +9,7 @@ import {
   type DetailsErrors,
 } from "../domain/traveller.ts";
 import { Checkout } from "../components/Checkout.tsx";
-import { Choice, ChoiceGroup, TextArea, TextField } from "../components/Form.tsx";
+import { Choice, ChoiceGroup, Optional, TextArea, TextField } from "../components/Form.tsx";
 import { ErrorSummary } from "../components/Notice.tsx";
 import { navigate, Redirect, usePage } from "../lib/router.tsx";
 import { useCheckoutStep, type CheckoutData } from "../state/guards.tsx";
@@ -81,7 +81,11 @@ function DetailsForm({ trip, draft, dates, quote }: CheckoutData) {
             {...field("name")}
           />
           <TextField
-            label="What should we call you? (optional)"
+            label={
+              <>
+                What should we call you? <Optional />
+              </>
+            }
             hint="The name your group will see"
             autoComplete="nickname"
             {...field("nickname")}
@@ -187,7 +191,7 @@ function DetailsForm({ trip, draft, dates, quote }: CheckoutData) {
       <TextArea
         label={
           <span className="title">
-            Food, allergies or access needs <span className={styles.optional}>(optional)</span>
+            Food, allergies or access needs <Optional />
           </span>
         }
         hint={`${draft.party === "two" ? "This covers both of you. " : ""}${trip.details.needsHint} Only ${trip.details.host.name} and the trip team will see this.`}

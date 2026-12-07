@@ -34,17 +34,17 @@
 }
 
 .secondary:hover {
-  background: rgb(23 59 80 / 8%);
+  background: var(--hover-on-light);
 }
 
 .danger,
 .danger:hover {
   background: var(--error);
-  color: var(--white);
+  color: var(--text-on-fill);
 }
 
 .danger:hover {
-  background: #8f1d17;
+  background: var(--error-hover);
 }
 
 .link {

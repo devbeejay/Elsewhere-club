@@ -25,13 +25,13 @@
 }
 
 .moods button:hover {
-  background: rgb(248 245 239 / 14%);
+  background: var(--hover-on-dark);
 }
 
 .moods button[aria-pressed="true"] {
-  background: var(--sand-300);
+  background: var(--selected-on-dark);
   box-shadow: none;
-  color: var(--ocean-700);
+  color: var(--text-on-selected-dark);
 }
 
 .layout {
@@ -94,7 +94,7 @@
 }
 
 .chip:hover {
-  background: #dcdfcb;
+  background: var(--hover-info);
 }
 
 .none {
@@ -132,7 +132,7 @@
 
 @media (min-width: 48rem) {
   .hero {
-    padding-block: 2.5rem 3.5rem;
+    padding-block: var(--space-10) var(--space-14);
   }
 
   .layout {
@@ -149,7 +149,7 @@
   }
 
   .trips {
-    row-gap: 3.5rem;
+    row-gap: var(--space-14);
   }
 }
 

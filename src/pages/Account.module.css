@@ -37,7 +37,7 @@
   flex-direction: column;
   border-top: 3px solid transparent;
   color: var(--text-muted);
-  font-size: 0.875rem;
+  font-size: var(--size-small);
   font-weight: 600;
   line-height: 1.43;
   text-decoration: none;
@@ -70,30 +70,64 @@
   background: var(--surface-raised);
 }
 
-.task h3 {
-  font: inherit;
-}
-
-.task h3 button {
-  display: flex;
-  width: 100%;
+.taskRow {
+  position: relative;
+  display: grid;
   min-height: 4.5rem;
+  align-content: center;
   align-items: center;
   padding: var(--space-3) var(--space-4);
-  border: 0;
   border-radius: inherit;
-  background: none;
-  gap: var(--space-4);
-  text-align: start;
+  column-gap: var(--space-4);
+  grid-template-areas:
+    "mark title status"
+    "mark hint status";
+  grid-template-columns: auto 1fr auto;
 }
 
-.task h3 button:hover {
+.taskRow:has(button:hover) {
   background: var(--selected);
 }
 
-.task h3 button > :nth-child(2) {
-  flex: 1;
-  min-width: 0;
+.taskRow:has(button:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.mark {
+  grid-area: mark;
+}
+
+.taskTitle {
+  font: inherit;
+  font-weight: 600;
+  grid-area: title;
+}
+
+.taskTitle button {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: start;
+}
+
+.taskTitle button:focus-visible {
+  outline: none;
+}
+
+/* The whole row opens the task. */
+.taskTitle button::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.taskHint {
+  grid-area: hint;
+}
+
+.taskStatus {
+  grid-area: status;
 }
 
 .mark {
@@ -103,7 +137,7 @@
   height: 1.5rem;
   border: 2px solid var(--border-control);
   border-radius: 50%;
-  color: var(--white);
+  color: var(--text-on-fill);
   place-items: center;
 }
 
@@ -113,7 +147,7 @@
 }
 
 .taskBody {
-  padding: var(--space-1) var(--space-4) 1.25rem;
+  padding: var(--space-1) var(--space-4) var(--space-5);
 }
 
 .taskBody > button {
@@ -135,7 +169,7 @@
 
 .group h3 {
   margin-top: var(--space-4);
-  font-size: 1rem;
+  font-size: var(--size-body);
 }
 
 .inline {
@@ -258,12 +292,12 @@
     padding-inline: var(--space-4);
     border: 0;
     border-radius: var(--radius-control);
-    font-size: 1rem;
+    font-size: var(--size-body);
     gap: var(--space-3);
   }
 
   .nav a:hover {
-    background: rgb(251 231 220 / 50%);
+    background: var(--hover-selected);
   }
 
   .nav a[aria-current] {

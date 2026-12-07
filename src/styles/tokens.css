@@ -26,21 +26,34 @@
   --text-on-dark: var(--soft-50);
   --text-on-dark-muted: var(--sand-300);
   --text-link: var(--orange-700);
+  /* Positive marks, such as the ticks in “You’ll like it if”. */
+  --text-positive: var(--olive-700);
   --surface-page: var(--soft-50);
   --surface-raised: var(--white);
   --surface-dark: var(--ocean-700);
   --surface-footer: var(--ocean-900);
+  /* --text-link is only 4.39:1 here, under the 4.5:1 that small text needs. Links on it use --text. */
   --surface-feature: var(--sand-300);
   --surface-info: var(--olive-100);
   --border-control: var(--slate-400);
+  /* The check box and radio fill. */
+  --control-accent: var(--ocean-700);
   --border-subtle: var(--sand-300);
   --border-strong: var(--sand-400);
   --action: var(--orange-500);
   --action-hover: var(--orange-600);
   --action-text: var(--ocean-900);
   --selected: var(--orange-100);
+  --selected-on-dark: var(--sand-300);
+  --text-on-selected-dark: var(--ocean-700);
+  /* Hover tints. Each sits on one kind of surface, so a control reacts the same way everywhere. */
+  --hover-on-light: rgb(23 59 80 / 8%);
+  --hover-on-dark: rgb(248 245 239 / 14%);
+  --hover-selected: rgb(251 231 220 / 50%);
+  --hover-info: #dcdfcb;
   --route: var(--orange-500);
   --focus: var(--ocean-700);
+  --focus-on-dark: var(--sand-300);
 
   --success: #2f6b4a;
   --success-surface: #e3f0e8;
@@ -48,19 +61,33 @@
   --warning-surface: #fbf0d6;
   --error: #b3261e;
   --error-surface: #fbe9e7;
+  --error-hover: #8f1d17;
+  --text-on-fill: var(--white);
   --disabled-surface: #e4e1da;
   --disabled-text: #6b7478;
 
   --font-display: "Bricolage Grotesque", "Figtree", "Noto Sans", system-ui, sans-serif;
   --font-text: "Figtree", "Noto Sans", system-ui, sans-serif;
 
+  /* Type sizes. Nothing smaller than --size-label (12px). The classes in base.css use these. */
+  --size-label: 0.75rem;
+  --size-small: 0.875rem;
+  --size-body: 1rem;
+  --size-lead: 1.125rem;
+  --size-title: 1.25rem;
+  --size-h3: 1.5rem;
+  --size-h2: 2.25rem;
+
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
+  --space-5: 1.25rem;
   --space-6: 1.5rem;
   --space-8: 2rem;
+  --space-10: 2.5rem;
   --space-12: 3rem;
+  --space-14: 3.5rem;
   --space-16: 4rem;
   --space-24: 6rem;
 
@@ -68,6 +95,8 @@
   --radius-card: 0.75rem;
   --radius-full: 999px;
   --shadow-bar: 0 -8px 24px rgb(14 39 54 / 14%);
+  --shadow-raised: 0 8px 24px rgb(14 39 54 / 12%);
+  --shadow-tag: 0 4px 12px rgb(14 39 54 / 30%);
 
   --gutter: 1rem;
   --content: 69rem;

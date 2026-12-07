@@ -3,7 +3,7 @@ import { callName } from "../domain/traveller.ts";
 import { ButtonLink } from "../components/Button.tsx";
 import { Hero } from "../components/Hero.tsx";
 import { InviteFriends } from "../components/InviteFriends.tsx";
-import { Footer, Shell } from "../components/Shell.tsx";
+import { Footer, Shell, SiteNav } from "../components/Shell.tsx";
 import { Timeline } from "../components/Timeline.tsx";
 import { formatEuro, numberWord } from "../lib/format.ts";
 import { Redirect, usePage } from "../lib/router.tsx";
@@ -27,6 +27,7 @@ function Confirmation({ data }: { data: NonNullable<ReturnType<typeof describeBo
 
   return (
     <Shell
+      nav={<SiteNav />}
       footer={<Footer note="Concept design. This booking is a sample, and no payment was taken." />}
     >
       <Hero photo={trip.photo}>

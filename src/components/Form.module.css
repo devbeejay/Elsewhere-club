@@ -25,7 +25,7 @@ textarea.control {
 }
 
 select.control {
-  padding-right: 2.5rem;
+  padding-right: var(--space-10);
   appearance: none;
   background-image: url("/images/chevron.svg");
   background-position: right 0.75rem center;
@@ -96,6 +96,23 @@ select.control {
   outline-offset: 2px;
 }
 
+/* Open to choose, but not to book, such as a sold-out date with a waitlist. */
+.closed:not(:has(:checked)) {
+  background: var(--surface-page);
+}
+
+.closed .choiceBody {
+  color: var(--text-muted);
+}
+
+.tag {
+  flex: none;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--surface-info);
+  color: var(--text);
+}
+
 .choice:has(:disabled) {
   background: var(--disabled-surface);
   box-shadow: none;
@@ -108,7 +125,7 @@ select.control {
   width: 1.25rem;
   height: 1.25rem;
   margin: 0.1875rem 0 0;
-  accent-color: var(--ocean-700);
+  accent-color: var(--control-accent);
   cursor: inherit;
   outline: none;
 }
@@ -181,7 +198,7 @@ select.control {
 
 .switch[aria-checked="true"] .track::after {
   left: 1.5rem;
-  background: var(--white);
+  background: var(--surface-raised);
 }
 
 .stepper {
@@ -235,4 +252,9 @@ select.control {
   .stepper button {
     border: 1px solid;
   }
+}
+
+.optional {
+  color: var(--text-muted);
+  font-weight: 400;
 }

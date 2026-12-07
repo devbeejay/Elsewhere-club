@@ -199,7 +199,7 @@ function PayForm({ trip, draft, dates, quote }: CheckoutData) {
               </div>
               <div>
                 <dt>Cancel by {dates.halfRefundBy}</dt>
-                <dd>Half back</dd>
+                <dd>Half refund</dd>
               </div>
               <div>
                 <dt>After {dates.halfRefundBy}</dt>

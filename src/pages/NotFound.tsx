@@ -1,11 +1,14 @@
 import { ButtonLink } from "../components/Button.tsx";
-import { Shell } from "../components/Shell.tsx";
+import { Footer, Shell, SiteNav } from "../components/Shell.tsx";
 import { usePage } from "../lib/router.tsx";
 
 export function NotFound() {
   usePage("Page not found");
   return (
-    <Shell>
+    <Shell
+      nav={<SiteNav />}
+      footer={<Footer note="Concept design. All trips, dates and prices are sample content." />}
+    >
       <div
         className="container stack"
         style={{ paddingBlock: "var(--section)", alignItems: "flex-start" }}

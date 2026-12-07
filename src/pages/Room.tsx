@@ -14,7 +14,7 @@ import {
 } from "../domain/booking.ts";
 import { departureDates } from "../domain/dates.ts";
 import { Checkout } from "../components/Checkout.tsx";
-import { Choice, ChoiceGroup, SelectField, Stepper } from "../components/Form.tsx";
+import { Choice, ChoiceGroup, Optional, SelectField, Stepper } from "../components/Form.tsx";
 import { Notice } from "../components/Notice.tsx";
 import { formatEuro, plural } from "../lib/format.ts";
 import { navigate, Redirect, usePage } from "../lib/router.tsx";
@@ -175,7 +175,7 @@ function RoomForm({ trip, draft, departure, dates, quote }: CheckoutData) {
       <ChoiceGroup
         legend={
           <>
-            Arrive early? <span className={styles.optional}>(optional)</span>
+            Arrive early? <Optional />
           </>
         }
         legendClass="title"

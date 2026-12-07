@@ -9,11 +9,10 @@ import { ButtonLink } from "../components/Button.tsx";
 import { FeatureBand } from "../components/FeatureBand.tsx";
 import { Icon } from "../components/Icon.tsx";
 import { Photo } from "../components/Photo.tsx";
-import { Footer, Shell } from "../components/Shell.tsx";
+import { Footer, Shell, SiteNav } from "../components/Shell.tsx";
 import { Timeline } from "../components/Timeline.tsx";
 import { Link, usePage } from "../lib/router.tsx";
 import { useIsWide } from "../lib/useMediaQuery.ts";
-import { useStore } from "../state/store.tsx";
 import styles from "./Landing.module.css";
 
 /** The ordinary row. The route line passes under these, then leaves for the big picture. */
@@ -85,7 +84,6 @@ const questions = [
 
 export function Landing() {
   usePage("Elsewhere Club");
-  const { state } = useStore();
   const isWide = useIsWide();
   const highlight = findTrip("clay");
   const featured = findTrip("table");
@@ -97,12 +95,7 @@ export function Landing() {
 
   return (
     <Shell
-      nav={
-        <>
-          <Link to="/trips">All trips</Link>
-          {state.booking && <Link to="/account">Your trip</Link>}
-        </>
-      }
+      nav={<SiteNav />}
       footer={
         <Footer note="Concept design. All trips, dates, prices and terms are sample content.">
           <Link to="/trips">Find your elsewhere</Link>
