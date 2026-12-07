@@ -5,3 +5,5 @@
  */
 export const BRAND = "ELSEWHERE CLUB";
 export const TAGLINE = "There’s more beyond the ordinary.";
+export const POSITIONING =
+  "A boutique travel and experience company that curates unique travel experiences.";

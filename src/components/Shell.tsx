@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { TAGLINE } from "../data/brand.ts";
+import { POSITIONING, TAGLINE } from "../data/brand.ts";
 import { Link, useLocation } from "../lib/router.tsx";
 import { useStore } from "../state/store.tsx";
 import { Icon } from "./Icon.tsx";
@@ -80,6 +80,7 @@ export function Footer({ note, children = TAGLINE }: { note: string; children?: 
         <div className={styles.signOff}>
           <p className={styles.wordmark}>Elsewhere Club</p>
           <p className="h3">{children}</p>
+          <p className={styles.positioning}>{POSITIONING}</p>
         </div>
         <p className="small">
           {note} <Link to="/photo-credits">Photo credits</Link>
