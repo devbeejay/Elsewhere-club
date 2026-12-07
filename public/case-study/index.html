@@ -90,6 +90,12 @@ th, td { padding: .875rem 1.25rem .875rem 0; border-bottom: 1px solid var(--sand
 .changes li { display: grid; gap: .25rem 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--sand); }
 .changes h3 { grid-column: 1 / -1; }
 
+.stack { display: grid; gap: 1.5rem; min-width: 0; }
+.stack figure { display: grid; gap: .75rem; align-content: start; }
+.minis { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.minis figure { display: grid; gap: .75rem; align-content: start; }
+.mini { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.mini img { border-radius: 8px; box-shadow: 0 1px 0 rgb(14 39 54 / 12%), 0 8px 20px rgb(14 39 54 / 10%); }
 .pair { display: grid; gap: 2rem; }
 .band { background: var(--ocean); color: var(--paper); padding-block: 5rem; }
 .band .muted { color: var(--sand); }
@@ -121,7 +127,7 @@ th, td { padding: .875rem 1.25rem .875rem 0; border-bottom: 1px solid var(--sand
       <div><dt>Made</dt><dd>December 2026, with Claude, an AI assistant</dd></div>
       <div><dt>See it</dt><dd><a href="/">Live site</a>, <a href="https://github.com/devbeejay/Elsewhere-club">code</a></dd></div>
     </dl>
-    <img class="shot" src="/case-study/img/hero.webp" width="1800" height="1062" alt="The Elsewhere Club home page. An orange line runs under four small travel photos, then bends up to one large photo of hands shaping clay.">
+    <img class="shot" src="/case-study/img/hero.webp" width="1800" height="1063" alt="The Elsewhere Club home page. Four small travel photos hang luggage tags reading Sweat, Drum, Drift and Eat. An orange line runs beneath them, then bends down to a large photo of hands shaping clay, labelled Clay and salt.">
   </div>
 </header>
 
@@ -129,7 +135,7 @@ th, td { padding: .875rem 1.25rem .875rem 0; border-bottom: 1px solid var(--sand
   <section class="part">
     <h2>In short</h2>
     <div class="body">
-      <p>The brief asked for a landing page, a discovery page, a booking flow, an account area and a prototype for a boutique travel company. The result is a working, responsive web app with three bookable sample trips.</p>
+      <p>The brief asked for a landing page, a discovery page, a booking flow, an account area and a prototype for a boutique travel company. The result is a working, responsive web app with 40 sample trips in 38 countries, four of which can be booked from start to finish.</p>
       <p>The design puts its effort where a new travel company is weakest. Visitors have to understand an unusual trip and trust an unknown name before they pay.</p>
       <div class="note">
         <p><strong>No one outside the project has tested it yet.</strong> The trips, hosts and prices are invented, and payments are simulated. Where this page describes what people need, it’s an assumption from the brief, labelled as one. The testing plan is at the end.</p>
@@ -148,6 +154,7 @@ th, td { padding: .875rem 1.25rem .875rem 0; border-bottom: 1px solid var(--sand
         <li>Calling for a critical audit of the finished screens, then having more than half of its findings fixed.</li>
         <li>Sending the first hero back for a redesign, and replacing the illustrations with real photos.</li>
         <li>Taking the design past a prototype into a live, working site.</li>
+        <li>Reviewing the live site section by section, then commissioning a second audit of the design system and having all 15 of its findings fixed.</li>
       </ul>
     </div>
   </section>
@@ -249,10 +256,89 @@ th, td { padding: .875rem 1.25rem .875rem 0; border-bottom: 1px solid var(--sand
     <div class="body">
       <p>The first home page showed five equal illustrations with one slightly out of place. It read as a layout mistake. The text and button also sat a long way from the headline.</p>
       <p>The second version makes the difference in scale obvious and lets the line carry the idea. Photos replaced the illustrations, the copy names real activities, and the large photo links to a trip with its price.</p>
+      <p>The third round finished the idea. The small photos were only captioned, and two said “Dates soon”, which made the row uneven and led nowhere. Each one now hangs a luggage tag with a verb (Sweat, Drum, Drift, Eat) and links to its trip, or to the trip list for that place. The route bends down from the row and ends at the pinned name of the featured trip, so the detour has somewhere to arrive.</p>
     </div>
     <div class="wide pair">
-      <figure class="wide"><img class="shot" src="/case-study/img/hero-before.webp" width="1800" height="1025" loading="lazy" alt="The first hero: a three-line headline above five equal illustrations, one slightly lower than the rest."><figcaption>Before</figcaption></figure>
-      <figure class="wide"><img class="shot" src="/case-study/img/hero.webp" width="1800" height="1062" loading="lazy" alt="The current hero: a two-line headline, four small photos in a row and one large photo reached by an orange line."><figcaption>After</figcaption></figure>
+      <figure class="wide"><img class="shot" src="/case-study/img/hero-before.webp" width="1800" height="1025" loading="lazy" alt="The first hero: a three-line headline above five equal illustrations, one slightly lower than the rest."><figcaption>First round: equal illustrations</figcaption></figure>
+      <figure class="wide"><img class="shot" src="/case-study/img/hero-v2.webp" width="1440" height="900" loading="lazy" alt="The second hero: four small captioned photos, two marked Dates soon, and a large pottery photo reached by an orange line."><figcaption>Second round: photos, but captions that led nowhere</figcaption></figure>
+    </div>
+    <figure class="wide"><img class="shot" src="/case-study/img/hero.webp" width="1800" height="1063" loading="lazy" alt="The current hero: the small photos wear tilted luggage tags, and the orange line ends at a dot beside the pinned label Clay and salt."><figcaption>Now: every picture links, and the route ends at the trip</figcaption></figure>
+  </section>
+
+  <section class="part">
+    <h2>A second pass on the live site</h2>
+    <div class="body">
+      <p>With the site live, I went back through it a section at a time and asked one question of each: does it read the way it’s meant to, at a glance? Where the answer was no, the fix was usually to finish an idea that was already there, not to add a new one.</p>
+    </div>
+  </section>
+
+  <section class="decisions" aria-label="Changes after launch">
+    <article class="decision">
+      <div>
+        <h3>A route that arrives</h3>
+        <p>“How it works” used the route line, but it broke into dashes and stopped in mid-air before the last step. It looked like a rendering bug, because it was one.</p>
+        <p>The line is now one unbroken stroke that bends down to step 3 and ends in a navy stop inside an orange ring. Small “Step” labels make the lower third step read as a deliberate detour, and a “Find your elsewhere” button gives the section somewhere to go. Where the browser supports it, the line draws itself as you scroll.</p>
+      </div>
+      <div class="stack">
+        <figure><img class="shot" src="/case-study/img/route-before.webp" width="1440" height="500" loading="lazy" alt="Before: the How it works route in broken dashes, curving towards step 3 and stopping short of it."><figcaption>Before</figcaption></figure>
+        <figure><img class="shot" src="/case-study/img/route-after.webp" width="1442" height="531" loading="lazy" alt="After: one continuous orange line through steps 1 and 2, bending down to a navy dot in an orange ring at step 3, with a Find your elsewhere button."><figcaption>After</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="decision flip">
+      <div>
+        <h3>No dead ends in the questions</h3>
+        <p>“Before you ask” left half the screen empty on wide screens, and offered nothing if your question wasn’t listed.</p>
+        <p>The questions now sit beside a short introduction and a support email. The first answer starts open so the pattern is obvious, and each toggle is a clear round button.</p>
+      </div>
+      <img class="shot" src="/case-study/img/faq.webp" width="1442" height="641" loading="lazy" alt="The Before you ask section: a heading, intro and support email on the left, and four questions on the right with the first one open.">
+    </article>
+
+    <article class="decision">
+      <div>
+        <h3>Feelings you can see are links</h3>
+        <p>The home page’s list of feelings was five big phrases with a small example far away on the right. Nothing said you could click it.</p>
+        <p>Each row now has a photo of its example trip, tilted like the hero’s luggage tags, and an arrow in a ring. On wide screens a dotted stretch of route fills the gap. Pointing at a row straightens the photo and turns the dots into solid route. The row also says how many trips you’ll find.</p>
+      </div>
+      <div class="stack">
+        <figure><img class="shot" src="/case-study/img/feelings-before.webp" width="1440" height="625" loading="lazy" alt="Before: five large feelings, each with a short grey example aligned far to the right."><figcaption>Before</figcaption></figure>
+        <figure><img class="shot" src="/case-study/img/feelings-after.webp" width="1440" height="863" loading="lazy" alt="After: each feeling has a tilted photo, a dotted line, its example with a trip count such as 3 trips, and an arrow button."><figcaption>After</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="decision flip">
+      <div>
+        <h3>From eight trips to forty</h3>
+        <p>A site for travellers from anywhere looked thin with eight trips in eight countries. There are now 40 sample trips in 38 countries, from Osogbo to Tokushima, each with its own openly licensed photo.</p>
+        <p>The free-text place box became three dropdowns, Country, then State or region, then City or area, built from an open database of 250 countries. Each country’s places load only when someone picks it. A place without trips says so by name and offers a way out.</p>
+        <p>Forty trips made Discover very long, so it now shows ten at a time with “See more”. Focus moves to the first new trip, so keyboard and screen reader users carry on where the list grew.</p>
+      </div>
+      <div class="stack">
+        <img class="shot" src="/case-study/img/places.webp" width="1800" height="1063" loading="lazy" alt="Discover with Nigeria chosen in the Country dropdown, showing two trips: Lagos, loud and late, and Fold, tie, dip in Osogbo.">
+        <div class="pair">
+          <figure><img class="shot" src="/case-study/img/places-empty.webp" width="1800" height="1063" loading="lazy" alt="Discover with Nigeria, Lagos, Ikeja chosen. A panel says We don’t have trips in Ikeja yet, with Show trips anywhere and Clear everything buttons."><figcaption>A place without trips</figcaption></figure>
+          <figure><img class="shot" src="/case-study/img/see-more.webp" width="1100" height="950" loading="lazy" alt="The end of the trip list, reading Showing 10 of 40, with a See more button."><figcaption>Ten at a time</figcaption></figure>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="part">
+    <h2>A second audit, of the design system</h2>
+    <div class="body">
+      <p>The first audit asked whether the product worked. The second asked whether the design held together: tokens, type, navigation and the small details. It found 15 issues, and all 15 are fixed.</p>
+      <p class="tally"><span><b>4</b>tokens</span><span><b>4</b>type</span><span><b>2</b>navigation</span><span><b>5</b>phone and polish</span></p>
+      <ul class="changes">
+        <li><h3>Colours and spacing written by hand</h3><p class="muted"><strong>Before:</strong> Some components used raw colours and written-out sizes, so a change to the palette would miss them.</p><p><strong>Now:</strong> Every hover, shadow and fill has a purpose token, and spacing uses the scale.</p></li>
+        <li><h3>Text sizes off the scale, some tiny</h3><p class="muted"><strong>Before:</strong> The landing page alone used sizes from 11 to 22 pixels outside the type scale.</p><p><strong>Now:</strong> All sizes come from type tokens, and nothing is smaller than 12 pixels.</p></li>
+        <li><h3>Saved trips you couldn’t find again</h3><p class="muted"><strong>Before:</strong> Trip cards said “Save it to find it again”, but the header offered no way back to them, and the 404 page had no navigation at all.</p><p><strong>Now:</strong> The header shows “Saved” with a count once you’ve saved a trip, or “Your trip” once you’ve booked, on every main page including the 404.</p></li>
+        <li><h3>Sold-out dates that looked available</h3><p class="muted"><strong>Before:</strong> A full date looked the same as an open one until you read the small print.</p><p><strong>Now:</strong> It’s muted and carries a “Waitlist” tag.</p></li>
+      </ul>
+      <div class="minis">
+        <figure><div class="mini"><img src="/case-study/img/waitlist-before.webp" width="440" height="450" loading="lazy" alt="Before: three date options that look the same, the middle one sold out."><img src="/case-study/img/waitlist-after.webp" width="440" height="450" loading="lazy" alt="After: the sold-out May date is muted and tagged Waitlist."></div><figcaption>Sold-out dates, before and after</figcaption></figure>
+        <figure><div class="mini"><img src="/case-study/img/stepper-before.webp" width="390" height="254" loading="lazy" alt="Before: phone checkout steps reading Room, done and Your details, done, crowded together."><img src="/case-study/img/stepper-after.webp" width="390" height="254" loading="lazy" alt="After: the steps read Room, Your details and Review and pay, with room between them."></div><figcaption>Phone checkout steps: “done” moved to screen readers, where the filled dot can’t speak for it</figcaption></figure>
+      </div>
+      <p>After the fixes, an automated accessibility audit of 16 screens at two widths, against WCAG 2.2 AA, found no violations.</p>
     </div>
   </section>
 
@@ -263,8 +349,9 @@ th, td { padding: .875rem 1.25rem .875rem 0; border-bottom: 1px solid var(--sand
       <ul class="points">
         <li><strong>One version for every screen.</strong> Each page adapts from small phones to wide desktops, and the booking was tested from 320 to 1440 pixels.</li>
         <li><strong>Real addresses.</strong> Filters and dates are part of the link, and Back, refresh and sharing work.</li>
-        <li><strong>Tested journeys.</strong> Thirteen browser checks cover solo, couple and group bookings, a declined card and a trip that sells out during payment.</li>
-        <li><strong>Accessibility from the start.</strong> It has a skip link, visible focus, linked error messages and support for reduced motion. Automated checks flag only a few account controls that sit partly behind the fixed menu until you scroll.</li>
+        <li><strong>Tested journeys.</strong> Sixty browser tests, each run on a wide screen and a phone, cover solo, couple and group bookings, a declined card, a trip that sells out during payment, place filters and paging. They run on every pull request.</li>
+        <li><strong>Accessibility from the start.</strong> It has a skip link, visible focus, linked error messages and support for reduced motion. Every screen passes automated accessibility checks, and no text is smaller than 12 pixels.</li>
+        <li><strong>Light on data.</strong> The place lists cover 172,000 cities but add only 10 KB to the app. Each country’s list loads when someone picks it.</li>
       </ul>
       <p>Testing so far has been in Chromium on a computer. Safari, real phones and screen readers are still to do.</p>
     </div>
