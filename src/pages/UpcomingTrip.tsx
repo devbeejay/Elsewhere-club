@@ -284,8 +284,12 @@ function MeetYourGroup({ people }: { people: { id: string; name: string; text: s
                       )}
                     </div>
                     <p role="status" className="small muted">
-                      {account.reported.includes(person.id) &&
-                        `Reported to the Elsewhere team. ${person.name} won’t be told.`}
+                      {account.reported.includes(person.id) && (
+                        <>
+                          Reported to the <span className="brand">Elsewhere Club</span> team.{" "}
+                          {person.name} won’t be told.
+                        </>
+                      )}
                     </p>
                   </li>
                 );
