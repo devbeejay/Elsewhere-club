@@ -51,9 +51,20 @@ h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
 .top { margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 4rem); background: linear-gradient(var(--ocean), var(--ocean)) top / 100% calc(100% - 8rem) no-repeat; color: var(--paper); }
 .top a { color: inherit; }
 .lede { max-width: 42rem; margin-top: 1.5rem; font-size: clamp(1.125rem, 2vw, 1.375rem); line-height: 1.5; }
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1.25rem 2rem; margin-block: 2.5rem 3.5rem; }
-.facts dt { color: var(--sand); font-size: .9375rem; }
-.facts dd { font-weight: 600; }
+.kicker { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.25rem; color: var(--sand); font-size: .9375rem; font-weight: 600; letter-spacing: .02em; }
+.kicker::before { content: ""; width: 2.5rem; height: 2px; border-radius: 1px; background: var(--orange); }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem 1rem; margin-top: 2rem; }
+.btn { display: inline-flex; align-items: center; min-height: 3rem; padding: .75rem 1.5rem; border-radius: 8px; background: var(--orange); color: var(--ocean-deep); font-weight: 600; text-decoration: none; }
+.top .btn { color: var(--ocean-deep); }
+.btn:hover { background: #df7641; color: var(--ocean-deep); }
+.top .btn.ghost { background: none; color: var(--paper); box-shadow: inset 0 0 0 1px rgb(248 245 239 / 60%); }
+.top .btn.ghost:hover { background: rgb(248 245 239 / 14%); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1.25rem 2.5rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgb(233 216 188 / 30%); }
+.facts dt { color: var(--sand); font-size: .875rem; }
+.facts dd { font-weight: 600; line-height: 1.45; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 1rem 2.5rem; margin-block: 2rem 3.5rem; color: var(--sand); font-size: .9375rem; line-height: 1.3; }
+.top .shot { outline: 1px solid rgb(248 245 239 / 18%); }
+.stats b { display: block; color: var(--paper); font-family: var(--display); font-size: 2.5rem; font-weight: 700; line-height: 1.1; }
 .shot { border-radius: 4px; overflow: hidden; box-shadow: 0 1px 0 rgb(14 39 54 / 12%), 0 18px 40px rgb(14 39 54 / 16%); }
 
 main { padding-block: 5rem; display: grid; gap: 6rem; }
@@ -119,14 +130,25 @@ th, td { padding: .875rem 1.25rem .875rem 0; border-bottom: 1px solid var(--sand
 <body>
 <header class="top">
   <div class="wrap">
+    <p class="kicker">Case study · Product design</p>
     <h1>Elsewhere Club</h1>
     <p class="lede">A travel site where you choose by the kind of days you want, then book a seat with people you haven’t met yet.</p>
+    <div class="actions">
+      <a class="btn" href="/">Try the live site</a>
+      <a class="btn ghost" href="https://github.com/devbeejay/Elsewhere-club">Read the code</a>
+    </div>
     <dl class="facts">
-      <div><dt>By</dt><dd>Olatunji Abolaji, product designer</dd></div>
-      <div><dt>Project</dt><dd>Self-directed concept from a Designers Tribe brief</dd></div>
-      <div><dt>Made</dt><dd>December 2026, with Claude, an AI assistant</dd></div>
-      <div><dt>See it</dt><dd><a href="/">Live site</a>, <a href="https://github.com/devbeejay/Elsewhere-club">code</a></dd></div>
+      <div><dt>Designer</dt><dd>Olatunji Abolaji</dd></div>
+      <div><dt>Role</dt><dd>Product design lead, from brief to launch</dd></div>
+      <div><dt>Brief</dt><dd>Designers Tribe, self-directed</dd></div>
+      <div><dt>Built with</dt><dd>React and TypeScript, with Claude as AI assistant</dd></div>
     </dl>
+    <ul class="stats" aria-label="At a glance">
+      <li><b>40</b> sample trips</li>
+      <li><b>38</b> countries</li>
+      <li><b>30</b> audit fixes</li>
+      <li><b>0</b> accessibility violations</li>
+    </ul>
     <img class="shot" src="/case-study/img/hero.webp" width="1800" height="1063" alt="The Elsewhere Club home page. Four small travel photos hang luggage tags reading Sweat, Drum, Drift and Eat. An orange line runs beneath them, then bends down to a large photo of hands shaping clay, labelled Clay and salt.">
   </div>
 </header>
@@ -189,7 +211,7 @@ th, td { padding: .875rem 1.25rem .875rem 0; border-bottom: 1px solid var(--sand
         <p>Discovery opens with “What do you feel like doing?” and five answers, such as “Make something” or “Slow down”.</p>
         <p>Search by place sits just below, because some people will arrive with one in mind. If filters leave nothing, the page names the one that’s hiding the most trips and offers to remove it.</p>
       </div>
-      <img class="shot" src="/case-study/img/discover.webp" width="1800" height="1062" loading="lazy" alt="The discovery page with “Make something” selected, showing a pottery trip and a drumming trip.">
+      <img class="shot" src="/case-study/img/discover.webp" width="1800" height="1063" loading="lazy" alt="The discovery page with “Make something” selected, 13 trips, and the place dropdowns beside them.">
     </article>
 
     <article class="decision flip">
@@ -198,7 +220,7 @@ th, td { padding: .875rem 1.25rem .875rem 0; border-bottom: 1px solid var(--sand
         <p>Each day is laid out along an orange line that bends where the group leaves the usual route. On this one, you dig your own clay.</p>
         <p>Trip pages also list who should choose a different trip. Turning away the wrong person is a cheap way to earn the right person’s trust.</p>
       </div>
-      <img class="shot" src="/case-study/img/days.webp" width="1800" height="1062" loading="lazy" alt="A day-by-day plan for the pottery trip. The line bends beside “Dig your own clay”. A panel with dates and prices sits alongside.">
+      <img class="shot" src="/case-study/img/days.webp" width="1800" height="1063" loading="lazy" alt="A day-by-day plan for the pottery trip. The line bends beside “Dig your own clay”. A panel with dates and prices sits alongside.">
     </article>
 
     <article class="decision">
@@ -208,8 +230,8 @@ th, td { padding: .875rem 1.25rem .875rem 0; border-bottom: 1px solid var(--sand
         <p>These answers stay off profiles. The app never writes them to storage, even though that means asking again after a refresh.</p>
       </div>
       <div class="phones">
-        <img src="/case-study/img/m-room.webp" width="640" height="1313" loading="lazy" alt="The room step on a phone. Neither the shared nor the private room is selected.">
-        <img src="/case-study/img/m-share.webp" width="640" height="1313" loading="lazy" alt="Questions about room sharing on a phone, including “Prefer not to say”.">
+        <img src="/case-study/img/m-room.webp" width="640" height="1312" loading="lazy" alt="The room step on a phone. Neither the shared nor the private room is selected.">
+        <img src="/case-study/img/m-share.webp" width="640" height="1312" loading="lazy" alt="Questions about room sharing on a phone, including “Prefer not to say”.">
       </div>
     </article>
 
@@ -219,7 +241,7 @@ th, td { padding: .875rem 1.25rem .875rem 0; border-bottom: 1px solid var(--sand
         <p>Refund dates appear above payment as real dates, with the risk that the trip might not run.</p>
         <p>The brand also gets quieter as the commitment grows. The home page is the boldest screen, and the payment page is the plainest.</p>
       </div>
-      <img class="shot" src="/case-study/img/pay.webp" width="1800" height="1062" loading="lazy" alt="The payment page. Full, half and no-refund dates sit above the card form.">
+      <img class="shot" src="/case-study/img/pay.webp" width="1800" height="1063" loading="lazy" alt="The payment page. Full, half and no-refund dates sit above the card form.">
     </article>
   </section>
 
