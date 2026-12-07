@@ -102,6 +102,11 @@
   color: var(--route);
 }
 
+.positioning {
+  max-width: 28rem;
+  color: var(--text-on-dark-muted);
+}
+
 .footerRow > p:last-child {
   color: var(--text-on-dark-muted);
 }
