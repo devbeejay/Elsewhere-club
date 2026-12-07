@@ -149,6 +149,15 @@ h1:focus {
   line-height: 1.56;
 }
 
+/*
+ * The brand name is written “Elsewhere Club” in the markup and shown in capitals here, so screen
+ * readers say the words instead of spelling out the letters.
+ */
+.brand {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
 .small {
   font-size: var(--size-small);
   font-weight: 500;

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { TAGLINE } from "../data/brand.ts";
 import { Link, useLocation } from "../lib/router.tsx";
 import { useStore } from "../state/store.tsx";
 import { Icon } from "./Icon.tsx";
@@ -72,17 +73,14 @@ export function SiteNav({ account = true }: { account?: boolean }) {
   );
 }
 
-export function Footer({
-  note,
-  children = "There’s more beyond the ordinary.",
-}: {
-  note: string;
-  children?: ReactNode;
-}) {
+export function Footer({ note, children = TAGLINE }: { note: string; children?: ReactNode }) {
   return (
     <footer className={`${styles.footer} on-dark`}>
       <div className={`container ${styles.footerRow}`}>
-        <p className="h3">{children}</p>
+        <div className={styles.signOff}>
+          <p className={styles.wordmark}>Elsewhere Club</p>
+          <p className="h3">{children}</p>
+        </div>
         <p className="small">
           {note} <Link to="/photo-credits">Photo credits</Link>
         </p>

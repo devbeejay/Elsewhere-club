@@ -11,8 +11,9 @@ export function PhotoCredits() {
       <div className={`container ${styles.page}`}>
         <h1 className="h1">Photo credits</h1>
         <p>
-          Elsewhere Club is a concept, so these photos stand in for its trips. They don’t show real
-          guests, hosts or rooms. Thank you to the photographers who share their work.
+          <span className="brand">Elsewhere Club</span> is a concept, so these photos stand in for
+          its trips. They don’t show real guests, hosts or rooms. Thank you to the photographers who
+          share their work.
         </p>
         <p className="muted">Every photo has been cropped and resized.</p>
         <ul className={styles.list}>
